@@ -27,19 +27,8 @@ document.querySelectorAll(".nav").forEach(x=>x.addEventListener("click",()=>swit
 <script>
 (function(){
 const KEY='istore_admin_preview_v2';
-const seed={
- products:[
- {name:'iPhone 16 Pro Max 256GB',sku:'IP16PM-256',detail:'Apple · Titan tự nhiên',category:'iPhone',image:'',price:34990000,old:37990000,stock:18,status:'Đang bán',description:'Mô tả chi tiết sản phẩm...',highlights:'Thiết kế cao cấp\\nCamera chất lượng cao\\nHiệu năng mạnh mẽ',specifications:'Thương hiệu: Apple\\nDung lượng: 256GB\\nBảo hành: 12 tháng',gallery:'',videoUrl:'',warranty:'12 tháng'},
- {name:'iPhone 16 Pro 128GB',sku:'IP16P-128',detail:'Apple · Titan sa mạc',category:'iPhone',image:'',price:28490000,stock:4,status:'Sắp hết'},
- {name:'iPhone 15 128GB',sku:'IP15-128',detail:'Apple · Hồng',category:'iPhone',image:'',price:19990000,stock:0,status:'Hết hàng'}
- ],
- orders:[
- {id:'IS1028',customer:'Nguyễn Minh Anh',phone:'0900000128',item:'iPhone 16 Pro Max 256GB',total:34990000,payment:'COD',status:'Chờ xác nhận',date:'12/12/2026'},
- {id:'IS1027',customer:'Trần Hoàng Nam',phone:'0900000256',item:'iPhone 16 Pro 128GB',total:28490000,payment:'COD',status:'Đã xác nhận',date:'12/12/2026'},
- {id:'IS1026',customer:'Lê Thu Hà',phone:'0900000321',item:'iPhone 15 128GB',total:19990000,payment:'Chuyển khoản',status:'Đang giao',date:'12/12/2026'}
- ]};
-let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){data=seed}if(!data.coupons)data.coupons=[];if(!data.customers)data.customers=[];if(!data.settings)data.settings={};
-if(!data.products)data.products=seed.products;if(!data.orders)data.orders=seed.orders;
+const seed={products:[],orders:[],reviews:[],coupons:[],customers:[],settings:{}};
+let data={products:[],orders:[],reviews:[],coupons:[],customers:[],settings:{}};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem('istore_products_v1',JSON.stringify(data.products));localStorage.setItem('istore_orders_admin_v1',JSON.stringify(data.orders));};
 const money=n=>Number(n||0).toLocaleString('vi-VN')+'₫';
 const modal=document.getElementById('workModal'),form=document.getElementById('workForm'),fields=document.getElementById('modalFields');
