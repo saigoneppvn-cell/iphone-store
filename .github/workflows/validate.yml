@@ -17,7 +17,7 @@ jobs:
         run: |
           python - <<'PY'
           import re, pathlib
-          for name in ['index.html', 'admin.html', 'content-studio.html']:
+          for name in ['index.html', 'product.html', 'admin.html', 'content-studio.html']:
               source = pathlib.Path(name).read_text()
               blocks = re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>', source, re.I)
               if not blocks:
@@ -27,6 +27,6 @@ jobs:
                   path.write_text(block)
                   print(path)
           PY
-          for file in /tmp/index-*.js /tmp/admin-*.js /tmp/content-studio-*.js; do
+          for file in /tmp/index-*.js /tmp/product-*.js /tmp/admin-*.js /tmp/content-studio-*.js; do
             node --check "$file"
           done
