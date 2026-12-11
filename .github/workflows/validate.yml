@@ -19,7 +19,7 @@ jobs:
           import re, pathlib
           for name in ['index.html', 'admin.html', 'content-studio.html']:
               source = pathlib.Path(name).read_text()
-              blocks = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', source, re.I)
+              blocks = re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>', source, re.I)
               if not blocks:
                   raise SystemExit(f'No inline script found in {name}')
               for i, block in enumerate(blocks):
