@@ -25,7 +25,7 @@ Nhánh: `feature/full-commerce-foundation`
 - Không bật website này làm cửa hàng thật trước khi hoàn tất backend, bảo mật và kiểm thử.
 
 ## Kiểm thử tự động
-Đã thêm workflow `.github/workflows/validate.yml` để trích xuất các script inline và chạy `node --check` cho index.html, admin.html, content-studio.html. Lần chạy đầu thất bại do regex trích script; đã sửa regex và lần chạy tiếp theo báo bước kiểm tra cú pháp thành công. Các thay đổi sau lần chạy đó cần được chạy kiểm tra lại trước khi phát hành.
+Đã thêm workflow `.github/workflows/validate.yml` để trích xuất các script inline và chạy `node --check` cho index.html, admin.html, content-studio.html. Lần chạy đầu thất bại do regex trích script; đã sửa regex. Các lần chạy sau, bao gồm commit `1b772ba`, đều thành công. Đây mới là kiểm tra cú pháp JavaScript; chưa thay thế kiểm thử tương tác trên trình duyệt thật.
 
 ## Cần hoàn tất để bàn giao
 1. Chủ cửa hàng xác nhận tài khoản Google sở hữu Google Sheet.
