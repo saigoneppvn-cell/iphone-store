@@ -27,4 +27,4 @@ Website và trang quản trị → backend xác thực/phân quyền → Google 
 6. Kiểm thử responsive, phân quyền, lỗi mạng và sao lưu.
 7. Triển khai website trên hosting có hỗ trợ backend (GitHub Pages chỉ phục vụ nội dung tĩnh).
 
-Xem `docs/GOOGLE_SHEETS_HANDOFF.md` và `docs/CONTENT_STUDIO.md` để biết chi tiết.
+Xem `docs/GOOGLE_SHEETS_HANDOFF.md`, `docs/CONTENT_STUDIO.md` và `docs/TEST_REPORT.md` để biết chi tiết chức năng, giới hạn và các bước còn lại.
