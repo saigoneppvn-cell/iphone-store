@@ -12,6 +12,7 @@ Nhánh: feature/full-commerce-foundation
 - Trang chủ tải sản phẩm và cấu hình website đã xuất bản từ API.
 - Trang chi tiết tải sản phẩm và đánh giá đã duyệt từ API; gửi đánh giá mới lên API.
 - Admin đăng nhập, tải dữ liệu sản phẩm/đơn/review từ API; ghi sửa/xóa sản phẩm, cập nhật trạng thái đơn và duyệt/xóa review qua API.
+- Admin có thể upload ảnh sản phẩm lên Drive và tự điền URL vào ảnh đại diện/thư viện ảnh.
 - Content Studio tải nháp từ API, lưu nháp/xuất bản và upload media qua API.
 - Checkout gửi SKU/số lượng; backend tự tính lại giá, kiểm tra tồn kho và trừ kho trong vùng Script Lock.
 - Cart vẫn là dữ liệu tạm localStorage trên trình duyệt.
@@ -37,7 +38,7 @@ Kết quả: tất cả các khối đều qua kiểm tra cú pháp sau lần s�
 - Chưa chạy smoke test qua URL API thật; chưa kiểm tra chính sách chia sẻ Anyone trên tài khoản.
 - Nhánh feature chưa được deploy lên GitHub Pages; Pages vẫn theo cấu hình nhánh main.
 - Chưa kiểm thử trên thiết bị Android/PC, chưa kiểm tra backup/restore, quota hoặc tải đồng thời.
-- Chưa có thanh toán online, xác minh đơn mua cho review, chống spam nâng cao hoặc audit log.
+- Nút tạo đơn thủ công trong Admin và nút lưu cài đặt cửa hàng chưa được bật; đơn mới đi qua checkout. Coupons, customers, thanh toán online, xác minh đơn mua cho review, chống spam nâng cao và audit log chưa hoàn thiện.
 
 ## Cần hoàn tất bằng tài khoản Google chủ sở hữu
 
