@@ -25,9 +25,9 @@ document.querySelectorAll(".nav").forEach(x=>x.addEventListener("click",()=>swit
 const KEY='istore_admin_preview_v2';
 const seed={
  products:[
- {name:'iPhone 16 Pro Max 256GB',sku:'IP16PM-256',detail:'Apple · Titan tự nhiên',price:34990000,stock:18,status:'Đang bán'},
- {name:'iPhone 16 Pro 128GB',sku:'IP16P-128',detail:'Apple · Titan sa mạc',price:28490000,stock:4,status:'Sắp hết'},
- {name:'iPhone 15 128GB',sku:'IP15-128',detail:'Apple · Hồng',price:19990000,stock:0,status:'Hết hàng'}
+ {name:'iPhone 16 Pro Max 256GB',sku:'IP16PM-256',detail:'Apple · Titan tự nhiên',category:'iPhone',image:'',price:34990000,stock:18,status:'Đang bán'},
+ {name:'iPhone 16 Pro 128GB',sku:'IP16P-128',detail:'Apple · Titan sa mạc',category:'iPhone',image:'',price:28490000,stock:4,status:'Sắp hết'},
+ {name:'iPhone 15 128GB',sku:'IP15-128',detail:'Apple · Hồng',category:'iPhone',image:'',price:19990000,stock:0,status:'Hết hàng'}
  ],
  orders:[
  {id:'IS1028',customer:'Nguyễn Minh Anh',phone:'0900000128',item:'iPhone 16 Pro Max 256GB',total:34990000,payment:'COD',status:'Chờ xác nhận',date:'12/12/2026'},
@@ -36,7 +36,7 @@ const seed={
  ]};
 let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){data=seed}
 if(!data.products)data.products=seed.products;if(!data.orders)data.orders=seed.orders;
-const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem('istore_products_v1',JSON.stringify(data.products));localStorage.setItem('istore_orders_admin_v1',JSON.stringify(data.orders));};
 const money=n=>Number(n||0).toLocaleString('vi-VN')+'₫';
 const modal=document.getElementById('workModal'),form=document.getElementById('workForm'),fields=document.getElementById('modalFields');
 let mode='',editIndex=-1;
@@ -44,14 +44,14 @@ window.closeWorkModal=()=>modal.classList.remove('open');
 function openForm(kind,index=-1){
  mode=kind;editIndex=index;let obj=index>=0?data[kind][index]:{};
  document.getElementById('modalTitle').textContent=(index>=0?'Sửa ':'Thêm ')+(kind==='products'?'sản phẩm':'đơn hàng');
- let defs=kind==='products'?[['name','Tên sản phẩm','text'],['sku','Mã SKU','text'],['detail','Mô tả / phân loại','text'],['price','Giá bán (VNĐ)','number'],['stock','Tồn kho','number']]:[['id','Mã đơn','text'],['customer','Tên khách hàng','text'],['phone','Số điện thoại','tel'],['item','Sản phẩm','text'],['total','Tổng tiền (VNĐ)','number'],['payment','Thanh toán','text'],['status','Trạng thái','select']];
+ let defs=kind==='products'?[['name','Tên sản phẩm','text'],['sku','Mã SKU','text'],['detail','Mô tả / phân loại','text'],['category','Danh mục','text'],['image','URL hình ảnh','url'],['price','Giá bán (VNĐ)','number'],['stock','Tồn kho','number']]:[['id','Mã đơn','text'],['customer','Tên khách hàng','text'],['phone','Số điện thoại','tel'],['item','Sản phẩm','text'],['total','Tổng tiền (VNĐ)','number'],['payment','Thanh toán','text'],['status','Trạng thái','select']];
  fields.innerHTML=defs.map(([k,label,type])=>'<label>'+label+'</label>'+(type==='select'?'<select name="'+k+'">'+['Chờ xác nhận','Đã xác nhận','Đang giao','Hoàn tất','Đã hủy'].map(v=>'<option '+(obj[k]===v?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input name="'+k+'" type="'+type+'" '+(type==='number'?'min="0"':'')+' required value="'+String(obj[k]??'').replace(/"/g,'&quot;')+'">')).join('');
  modal.classList.add('open');
 }
 form.addEventListener('submit',e=>{e.preventDefault();let o=Object.fromEntries(new FormData(form).entries());if(mode==='products'){o.price=+o.price;o.stock=+o.stock;o.status=o.stock===0?'Hết hàng':o.stock<5?'Sắp hết':'Đang bán'}else{o.total=+o.total;o.date=editIndex>=0?data.orders[editIndex].date:new Date().toLocaleDateString('vi-VN')}if(editIndex>=0)data[mode][editIndex]=o;else data[mode].unshift(o);save();render();closeWorkModal()});
 function renderProducts(){
  let body=document.querySelector('#products tbody');if(!body)return;
- body.innerHTML=data.products.map((p,i)=>'<tr><td><div class="product"><div class="thumb">PHONE</div><div><b>'+esc(p.name)+'</b><small>'+esc(p.detail||'')+'</small></div></div></td><td>'+esc(p.sku)+'</td><td>'+money(p.price)+'</td><td>'+p.stock+'</td><td><span class="pill '+(p.stock===0?'out':p.stock<5?'pending':'')+'">'+p.status+'</span></td><td><button class="actionBtn" data-edit-product="'+i+'">Sửa</button> <button class="actionBtn danger" data-delete-product="'+i+'">Xóa</button></td></tr>').join('');
+ body.innerHTML=data.products.map((p,i)=>'<tr><td><div class="product"><div class="thumb">PHONE</div><div><b>'+esc(p.name)+'</b><small>'+esc(p.detail||'')+'</small></div></div></td><td>'+esc(p.sku)+'</td><td>'+esc(p.category||'Chưa phân loại')+'</td><td>'+money(p.price)+'</td><td>'+p.stock+'</td><td><span class="pill '+(p.stock===0?'out':p.stock<5?'pending':'')+'">'+p.status+'</span></td><td><button class="actionBtn" data-edit-product="'+i+'">Sửa</button> <button class="actionBtn danger" data-delete-product="'+i+'">Xóa</button></td></tr>').join('');
 }
 function renderOrders(){
  let body=document.querySelector('#orders tbody');if(!body)return;
@@ -69,7 +69,7 @@ document.addEventListener('click',e=>{
  if(b.textContent.includes('Tạo đơn hàng')){e.preventDefault();e.stopImmediatePropagation();openForm('orders')}
  if(b.textContent.includes('Lưu thay đổi')){e.preventDefault();e.stopImmediatePropagation();alert('Giao diện mẫu chưa có backend lưu cài đặt.')}
 },true);
-document.querySelectorAll('#products table thead tr').forEach(tr=>{if(!tr.querySelector('th:last-child')||tr.querySelectorAll('th').length===5){let th=document.createElement('th');th.textContent='Thao tác';tr.appendChild(th)}});
+document.querySelectorAll('#products table thead tr').forEach(tr=>{if(tr.querySelectorAll('th').length===5){let cat=document.createElement('th');cat.textContent='Danh mục';tr.insertBefore(cat,tr.children[2]);}if(tr.querySelectorAll('th').length===6){let th=document.createElement('th');th.textContent='Thao tác';tr.appendChild(th)}});
 document.querySelectorAll('#orders table thead tr').forEach(tr=>{if(tr.querySelectorAll('th').length===6){let th=document.createElement('th');th.textContent='Thao tác';tr.appendChild(th)}});
 })();
 </script></body></html>
