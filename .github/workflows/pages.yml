@@ -1,4 +1,4 @@
-name: Deploy iSTORE demo to GitHub Pages
+name: Deploy iSTORE production website to GitHub Pages
 on:
   push:
     branches: [main]
