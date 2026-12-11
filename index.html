@@ -43,14 +43,14 @@ let products=[
 try{
  const managed=JSON.parse(localStorage.getItem('istore_products_v1')||'null');
  if(Array.isArray(managed)&&managed.length){
-  products=managed.map((p,i)=>{const cat=String(p.category||'iPhone').toLowerCase();let cats=[];if(cat.includes('17'))cats.push('iphone17');if(cat.includes('16'))cats.push('iphone16');if(cat.includes('pro'))cats.push('pro');if(cat.includes('tiêu chuẩn')||cat.includes('standard'))cats.push('standard');if(cat.includes('phụ kiện')||cat.includes('access'))cats.push('accessories');if(!cats.length)cats=['all'];return{id:i,name:p.name,price:Number(p.price)||0,old:0,type:cats[0],cats,color:p.detail||'Chính hãng',storage:'',stock:Number(p.stock)||0,desc:p.detail||p.name,img:p.image||'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'}});
+  products=managed.map((p,i)=>{const cat=String(p.category||'iPhone').toLowerCase();let cats=[];if(cat.includes('17'))cats.push('iphone17');if(cat.includes('16'))cats.push('iphone16');if(cat.includes('pro'))cats.push('pro');if(cat.includes('tiêu chuẩn')||cat.includes('standard'))cats.push('standard');if(cat.includes('phụ kiện')||cat.includes('access'))cats.push('accessories');if(!cats.length)cats=['all'];return{...p,id:i,sku:p.sku||('ITEM-'+i),name:p.name,price:Number(p.price)||0,old:Number(p.old)||0,type:cats[0],cats,color:p.detail||'Chính hãng',storage:p.storage||'',stock:Number(p.stock)||0,desc:p.description||p.detail||p.name,img:p.image||'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'}});
  }
 }catch(e){}
 let cart={};try{cart=JSON.parse(localStorage.getItem('istore_cart_v1'))||{}}catch(e){}
 let activeFilter='all',searchTerm='';
 const money=n=>Number(n).toLocaleString('vi-VN')+'₫';
 function notify(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
-function openProductPage(id){window.location.href='product.html?id='+encodeURIComponent(id)}
+function openProductPage(id){const p=products.find(x=>x.id===id);window.location.href='product.html?sku='+encodeURIComponent(p?.sku||'')+'&id='+encodeURIComponent(id)}
 function renderProducts(){
  const grid=document.getElementById('productgrid');let list=products.filter(p=>(activeFilter==='all'||p.cats.includes(activeFilter))&&p.name.toLowerCase().includes(searchTerm));
  const sort=document.getElementById('sortProducts')?.value||'featured';
