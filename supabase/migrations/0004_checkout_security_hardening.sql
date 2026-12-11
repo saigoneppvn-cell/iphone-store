@@ -15,7 +15,8 @@ begin
  if jsonb_typeof(p_order) is distinct from 'object' then raise exception 'Dữ liệu đặt hàng không hợp lệ'; end if;
  if v_customer='' or v_phone='' or v_address='' then raise exception 'Vui lòng nhập tên, số điện thoại và địa chỉ giao hàng'; end if;
  if v_phone !~ '^[0-9+() .-]{7,30}$' then raise exception 'Số điện thoại không hợp lệ'; end if;
- if coalesce(jsonb_typeof(p_order->'items'),'null')<>'array' or jsonb_array_length(p_order->'items')<1 or jsonb_array_length(p_order->'items')>30 then raise exception 'Giỏ hàng không hợp lệ'; end if;
+ if coalesce(jsonb_typeof(p_order->'items'),'null')<>'array' then raise exception 'Giỏ hàng không hợp lệ'; end if;
+ if jsonb_array_length(p_order->'items')<1 or jsonb_array_length(p_order->'items')>30 then raise exception 'Giỏ hàng không hợp lệ'; end if;
  for v_item in select value from jsonb_array_elements(p_order->'items') loop
   v_sku:=trim(coalesce(v_item->>'sku',''));
   if v_sku='' or length(v_sku)>64 then raise exception 'Mã sản phẩm không hợp lệ'; end if;
