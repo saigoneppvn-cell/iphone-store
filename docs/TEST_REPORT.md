@@ -1,43 +1,48 @@
 # Báo cáo kiểm thử iSTORE
 
 Cập nhật: 12/12/2026
-Nhánh: `feature/full-commerce-foundation`
+Nhánh: feature/full-commerce-foundation
 
-## Đã triển khai
+## Đã triển khai trong mã nguồn
 
-- Trang chủ có tìm kiếm, lọc danh mục, sắp xếp và giỏ hàng.
-- Thẻ sản phẩm mở trang chi tiết theo SKU.
-- Trang chi tiết có thư viện ảnh, video YouTube/MP4/WebM, mô tả, điểm nổi bật, bảng thông số kỹ thuật, giá, SKU và tồn kho.
-- Admin cho phép biên tập tên, SKU, mô tả ngắn/dài, điểm nổi bật, thông số kỹ thuật, ảnh đại diện, gallery, video, giá, tồn kho và bảo hành.
-- Admin có liên kết mở xem trang chi tiết.
-- Đánh giá khách gửi lên ở trạng thái chờ duyệt; Admin có thể duyệt/xóa. Chỉ đánh giá được duyệt mới hiển thị trên trang sản phẩm.
-- CMS có xem trước bản nháp và áp dụng cấu hình lên trang chủ trên cùng trình duyệt/origin.
+- Google Apps Script API tại backend/apps-script/Code.gs.
+- Tự khởi tạo Google Spreadsheet và các bảng Products, Orders, Reviews, Site, Media; tạo thư mục Drive cho media.
+- API công khai đọc danh sách/chi tiết sản phẩm, đánh giá đã duyệt và nội dung website đã xuất bản.
+- API quản trị có đăng nhập mật khẩu, token phiên trong Script Cache, CRUD sản phẩm, cập nhật trạng thái đơn, duyệt/xóa đánh giá, lưu nháp/xuất bản CMS và upload ảnh Drive.
+- Trang chủ tải sản phẩm và cấu hình website đã xuất bản từ API.
+- Trang chi tiết tải sản phẩm và đánh giá đã duyệt từ API; gửi đánh giá mới lên API.
+- Admin đăng nhập, tải dữ liệu sản phẩm/đơn/review từ API; ghi sửa/xóa sản phẩm, cập nhật trạng thái đơn và duyệt/xóa review qua API.
+- Content Studio tải nháp từ API, lưu nháp/xuất bản và upload media qua API.
+- Checkout gửi SKU/số lượng; backend tự tính lại giá, kiểm tra tồn kho và trừ kho trong vùng Script Lock.
+- Cart vẫn là dữ liệu tạm localStorage trên trình duyệt.
 
-## Kiểm tra tự động
+## Kiểm tra mã nguồn
 
-Workflow `.github/workflows/validate.yml` kiểm tra JavaScript inline của `index.html`, `product.html`, `admin.html`, `content-studio.html` bằng `node --check`.
+Đã dùng JavaScript parser để kiểm tra trực tiếp tất cả inline scripts và file JS/Apps Script:
+- index.html
+- product.html
+- admin.html (2 script blocks)
+- content-studio.html
+- assets/js/api-client.js
+- assets/js/api-config.js
+- backend/apps-script/Code.gs
 
-Run gần nhất: `48882811304`, trạng thái đang chạy tại thời điểm cập nhật tài liệu. Chỉ kết luận pass khi GitHub Actions trả về `success`. Kiểm tra cú pháp không thay thế kiểm thử browser end-to-end.
+Kết quả: tất cả các khối đều qua kiểm tra cú pháp sau lần sửa cuối. Chưa chạy browser end-to-end.
 
-## Chưa phải production — các giới hạn còn lại
+## Chưa thể xác nhận hoạt động online
 
-- Admin, storefront, product detail và CMS vẫn dùng localStorage; dữ liệu không đồng bộ giữa thiết bị/trình duyệt và có thể mất khi xóa dữ liệu web.
-- CMS "áp dụng" chỉ lưu cấu hình cục bộ, không xuất bản lên website công khai.
-- Đánh giá và trạng thái duyệt lưu cục bộ, chưa có database trung tâm, chống spam hoặc xác minh người mua.
-- Chưa có backend/API, đăng nhập quản trị thật, phân quyền và nhật ký hoạt động.
-- Chưa kết nối Google Sheets/Drive. Tài khoản Google hiện tại được chọn làm chủ dữ liệu nhưng môi trường này chưa được cấp quyền Google Drive/Sheets.
-- Ảnh/video chỉ nhận URL công khai; upload media chưa lưu bền vững.
-- Checkout chưa ghi đơn tập trung, chưa xác thực giá/tồn kho ở server, chưa có thanh toán hoặc thông báo đơn.
-- GitHub Pages hiện chỉ deploy nhánh `main`; nhánh feature này chưa được xuất bản lên site chính.
-- Chưa có kiểm thử trực tiếp trên Android/PC.
+- Chưa tạo Apps Script project trong tài khoản Google hiện tại.
+- Chưa chạy setupStore(), nên Google Sheets và thư mục Drive thực tế chưa được tạo.
+- Chưa deploy Web App; assets/js/api-config.js vẫn để URL trống.
+- Chưa chạy smoke test qua URL API thật; chưa kiểm tra chính sách chia sẻ Anyone trên tài khoản.
+- Nhánh feature chưa được deploy lên GitHub Pages; Pages vẫn theo cấu hình nhánh main.
+- Chưa kiểm thử trên thiết bị Android/PC, chưa kiểm tra backup/restore, quota hoặc tải đồng thời.
+- Chưa có thanh toán online, xác minh đơn mua cho review, chống spam nâng cao hoặc audit log.
 
-## Điều kiện bắt buộc trước khi xuất bản thương mại
+## Cần hoàn tất bằng tài khoản Google chủ sở hữu
 
-1. Triển khai backend runtime và cấu hình secrets.
-2. Tạo Google Sheet thuộc tài khoản chủ cửa hàng và cấp quyền backend.
-3. Nối storefront, trang chi tiết, Admin, CMS, đánh giá và checkout vào cùng API/dữ liệu.
-4. Hoàn thiện đăng nhập/phân quyền, media storage, draft/preview/publish, đơn hàng và kiểm tra tồn kho phía server.
-5. Chạy kiểm thử end-to-end trên Android và PC.
-6. Sau khi đạt các bước trên mới merge và deploy production.
+Làm theo backend/README.md: tạo Apps Script project, dán Code.gs, chạy setupStore(), lưu mật khẩu admin an toàn, deploy Web App (Execute as Me; Anyone nếu được phép), rồi đặt URL /exec vào assets/js/api-config.js.
 
-Bản hiện tại là bản giao diện có một số luồng chức năng thử nghiệm; không được coi là website thương mại điện tử production.
+Sau khi có URL /exec mới có thể chạy kiểm thử thật cho Admin → Sheets → Storefront/Product detail, checkout → Orders/stock, Review → moderation, CMS draft → publish, và Drive upload.
+
+Không coi mã nguồn đã nối là bằng chứng backend đã deploy hoặc website đã production-ready.
