@@ -2,6 +2,10 @@
 
 Website bán iPhone responsive, dùng chung một nguồn dữ liệu Supabase cho cửa hàng, quản trị và CMS.
 
+## Website đã xuất bản
+
+https://saigoneppvn-cell.github.io/iphone-store/
+
 ## Các giao diện
 - `index.html`: trang cửa hàng, tìm kiếm, danh mục động, giỏ hàng, checkout COD và mã giảm giá.
 - `product.html`: chi tiết sản phẩm, gallery, video, thông số kỹ thuật, đánh giá.
