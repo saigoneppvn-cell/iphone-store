@@ -82,7 +82,7 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-approve-review')||b.hasAttribute('data-delete-review')){const id=b.dataset.approveReview||b.dataset.deleteReview;if(!IStoreAPI.sessionToken()){alert('Chưa đăng nhập quản trị.');return}const remove=b.hasAttribute('data-delete-review');if(!remove||confirm('Xóa đánh giá này?'))IStoreAPI.moderateReview(id,'approved',remove).then(()=>IStoreAPI.adminBootstrap()).then(remote=>{data.reviews=remote.reviews;renderReviews()}).catch(err=>alert(err.message))}
 
  if(b.textContent.includes('Thêm sản phẩm')){e.preventDefault();e.stopImmediatePropagation();openForm('products')}
- if(b.textContent.includes('Tạo đơn hàng')){e.preventDefault();e.stopImmediatePropagation();openForm('orders')}
+ 
  if(b.textContent.includes('Lưu thay đổi')){e.preventDefault();e.stopImmediatePropagation();alert('Giao diện mẫu chưa có backend lưu cài đặt.')}
 },true);
 document.querySelectorAll('#products table thead tr').forEach(tr=>{if(tr.querySelectorAll('th').length===5){let cat=document.createElement('th');cat.textContent='Danh mục';tr.insertBefore(cat,tr.children[2]);}if(tr.querySelectorAll('th').length===6){let th=document.createElement('th');th.textContent='Thao tác';tr.appendChild(th)}});
