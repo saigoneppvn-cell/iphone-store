@@ -70,12 +70,12 @@ function renderProducts(){
  if(sort==='priceAsc')list.sort((a,b)=>a.price-b.price);if(sort==='priceDesc')list.sort((a,b)=>b.price-a.price);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'vi'));
  grid.innerHTML=list.length?list.map(p=>'<article class="product" role="link" tabindex="0" onclick="openProductPage('+p.id+')"><div class="tag">'+(p.stock?'CÒN HÀNG':'HẾT HÀNG')+'</div><div class="pimg"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="pname">'+p.name+'</div><div class="spec">'+p.color+' • '+p.storage+'</div><div><span class="price">'+money(p.price)+'</span>'+(p.old?'<span class="old">'+money(p.old)+'</span>':'')+'</div><div class="install">'+(p.stock?'Có sẵn '+p.stock+' sản phẩm':'Tạm hết hàng')+'</div><div class="buyrow"><button class="buy" '+(!p.stock?'disabled':'')+' onclick="event.stopPropagation();addCart('+p.id+')">Thêm vào giỏ</button><button class="detail" onclick="event.stopPropagation();openProductPage('+p.id+')">Chi tiết</button></div></article>').join(''):'<div class="empty" style="grid-column:1/-1">Không tìm thấy sản phẩm phù hợp.</div>';
 }
-function addCart(id){const p=products.find(x=>x.id===id);if(!p||p.stock<=0)return notify('Sản phẩm hiện đã hết hàng');cart[id]=(cart[id]||0)+1;localStorage.setItem('istore_cart_v1',JSON.stringify(cart));updateCart();notify('Đã thêm '+p.name+' vào giỏ')}
+function addCart(id){const p=products.find(x=>x.id===id);if(!p||p.stock<=0)return notify('Sản phẩm hiện đã hết hàng');const key=String(p.sku||id);cart[key]=(cart[key]||0)+1;localStorage.setItem('istore_cart_v1',JSON.stringify(cart));updateCart();notify('Đã thêm '+p.name+' vào giỏ')}
 function updateCart(){
  let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartcount').textContent=count;
  let box=document.getElementById('cartitems'),bottom=document.getElementById('cartbottom');
  if(!count){box.innerHTML='<div class="empty">🛒<br><br>Giỏ hàng đang trống</div>';bottom.innerHTML='';return}
- let total=0;box.innerHTML=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id===Number(id));if(!p)return '';total+=p.price*q;return '<div class="cartitem"><img src="'+p.img+'"><div style="flex:1"><strong>'+p.name+'</strong><small>'+money(p.price)+'</small><div class="qty"><button onclick="changeQty('+id+',-1)">−</button>'+q+'<button onclick="changeQty('+id+',1)">+</button></div></div></div>'}).join('');
+ let total=0;box.innerHTML=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>String(x.sku||'')===String(id))||products.find(x=>x.id===Number(id));if(!p)return '';total+=p.price*q;const cartKey=JSON.stringify(String(id));return '<div class="cartitem"><img src="'+p.img+'"><div style="flex:1"><strong>'+p.name+'</strong><small>'+money(p.price)+'</small><div class="qty"><button onclick="changeQty('+cartKey+',-1)">−</button>'+q+'<button onclick="changeQty('+cartKey+',1)">+</button></div></div></div>'}).join('');
  bottom.innerHTML='<div class="total"><span>Tạm tính</span><span>'+money(total)+'</span></div><button class="cta" style="width:100%" onclick="checkout()">Tiến hành đặt hàng</button>';
 }
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem('istore_cart_v1',JSON.stringify(cart));updateCart()}
@@ -87,7 +87,7 @@ async function checkout(){
  const total=Object.entries(cart).reduce((s,[id,q])=>s+(products.find(p=>p.id===Number(id))?.price||0)*q,0);
  const name=prompt('Tên người nhận hàng:');if(!name)return;const phone=prompt('Số điện thoại:');if(!phone)return;const address=prompt('Địa chỉ giao hàng:');if(!address)return;
  if(!window.IStoreAPI?.configured()){notify('API cửa hàng chưa được cấu hình. Chưa tạo đơn hàng.');return}
- const items=Object.entries(cart).map(([id,qty])=>{const p=products.find(x=>x.id===Number(id));return p?{sku:p.sku,qty}:null}).filter(Boolean);
+ const items=Object.entries(cart).map(([key,qty])=>{const p=products.find(x=>String(x.sku||'')===String(key))||products.find(x=>x.id===Number(key));return p?{sku:p.sku,qty}:null}).filter(Boolean);
  try{const result=await IStoreAPI.createOrder({customer:name,phone,address,items});cart={};localStorage.removeItem('istore_cart_v1');updateCart();closeCart();notify('Đã gửi đơn '+result.orderId+' thành công.');await loadStorefrontData()}catch(err){notify('Không tạo được đơn: '+err.message)}
 }
 function notifyCheckout(){notify('Đơn hàng demo được lưu trên thiết bị này, chưa gửi tới cửa hàng.')}
