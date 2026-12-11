@@ -55,7 +55,7 @@ function openForm(kind,index=-1){
    if(!IStoreAPI.configured()||!IStoreAPI.sessionToken()){uploadStatus.textContent='Chưa kết nối API/đăng nhập.';return}
    for(const file of Array.from(ev.target.files||[])){
     if(file.size>8*1024*1024){uploadStatus.textContent=file.name+' vượt quá 8 MB.';continue}
-    try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const result=await IStoreAPI.uploadMedia({name:file.name,data});const imageField=form.elements.image;const galleryField=form.elements.gallery;if(!imageField.value)imageField.value=result.url;else galleryField.value=(galleryField.value?galleryField.value+'\\n':'')+result.url;uploadStatus.textContent='Đã tải lên Drive: '+file.name}catch(err){uploadStatus.textContent='Upload lỗi: '+err.message}
+    try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const result=await IStoreAPI.uploadMedia({name:file.name,data});const imageField=form.elements.image;const galleryField=form.elements.gallery;if(!imageField.value)imageField.value=result.url;else galleryField.value=(galleryField.value?galleryField.value+'\n':'')+result.url;uploadStatus.textContent='Đã tải lên Drive: '+file.name}catch(err){uploadStatus.textContent='Upload lỗi: '+err.message}
    }
   });
   fields.appendChild(uploadLabel);fields.appendChild(uploadInput);fields.appendChild(uploadStatus);
