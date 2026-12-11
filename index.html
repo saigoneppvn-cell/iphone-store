@@ -53,7 +53,7 @@ function applySiteSettings(){
  let site=null;const preview=new URLSearchParams(location.search).get('preview')==='local';
  try{site=JSON.parse(localStorage.getItem(preview?'istore-cms-draft':'istore_site_published_v1')||'null')}catch(e){}
  if(!site)return;
- const logo=document.querySelector('.logo');if(logo&&site.logo)logo.textContent=site.logo;
+ const logo=document.querySelector('.logo');if(logo&&site.logo){logo.textContent=site.logo;if(site.logoUrl){try{const u=new URL(site.logoUrl,location.href);if(['http:','https:'].includes(u.protocol)){const img=document.createElement('img');img.src=u.href;img.alt=site.logo;img.style.cssText='max-height:38px;max-width:180px;object-fit:contain;vertical-align:middle';logo.replaceChildren(img)}}catch(e){}}}
  const title=document.querySelector('.hero h1');if(title&&site.title)title.textContent=site.title;
  const desc=document.querySelector('.hero-copy p');if(desc&&site.desc)desc.textContent=site.desc;
  const cta=document.querySelector('.hero-copy .cta');if(cta&&site.cta)cta.textContent=site.cta;
