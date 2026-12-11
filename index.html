@@ -82,7 +82,7 @@ function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id]
 function openCart(){document.getElementById('overlay').classList.add('show');updateCart()}function closeCart(){document.getElementById('overlay').classList.remove('show')}
 function detail(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('detailContent').innerHTML='<img src="'+p.img+'" style="width:100%;height:220px;object-fit:contain;background:#f7f7f8;border-radius:12px;margin:15px 0"><h2>'+p.name+'</h2><div class="price">'+money(p.price)+'</div><p>'+p.desc+'</p><p><b>Màu sắc:</b> '+p.color+'</p><p><b>Dung lượng:</b> '+p.storage+'</p><p><b>Tình trạng:</b> '+(p.stock?'Còn '+p.stock+' sản phẩm':'Hết hàng')+'</p><button class="cta" style="width:100%" '+(!p.stock?'disabled':'')+' onclick="addCart('+p.id+');closeDetail()">Thêm vào giỏ hàng</button>';document.getElementById('detailOverlay').classList.add('show')}
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show')}
-function checkout(){
+async function checkout(){
  const lines=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===Number(id));return p?p.name+' × '+q:''}).filter(Boolean).join('\n');
  const total=Object.entries(cart).reduce((s,[id,q])=>s+(products.find(p=>p.id===Number(id))?.price||0)*q,0);
  const name=prompt('Tên người nhận hàng:');if(!name)return;const phone=prompt('Số điện thoại:');if(!phone)return;const address=prompt('Địa chỉ giao hàng:');if(!address)return;
