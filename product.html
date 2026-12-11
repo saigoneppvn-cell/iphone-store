@@ -44,7 +44,7 @@ async function initProduct(){
   if(window.IStoreAPI?.configured()){
    const all=await IStoreAPI.products();list=all;p=all.find(x=>String(x.sku)===String(sku))||(sku?null:all[id]);
    if(p)reviews=await IStoreAPI.reviews(p.sku);
-  }else{list=fallback;p=sku?list.find(x=>String(x.sku)===sku):list[id];reviews=getLocalReviews()}
+  }else{list=fallback;p=sku?list.find(x=>String(x.sku)===sku):list[id];reviews=getLocalReviews().filter(r=>r.status==='approved')}
   renderProduct();
  }catch(err){root.innerHTML='<div class="missing"><h2>Không tải được thông tin sản phẩm</h2><p>'+esc(err.message)+'</p><a href="index.html">Quay lại</a></div>'}
 }
