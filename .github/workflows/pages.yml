@@ -1,7 +1,7 @@
 name: Deploy iSTORE demo to GitHub Pages
 on:
   push:
-    branches: [main, feature/full-commerce-foundation]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
