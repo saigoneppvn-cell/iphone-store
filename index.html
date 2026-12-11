@@ -40,6 +40,12 @@ const products=[
 {id:3,name:'iPhone 16 128GB',price:19490000,old:22990000,type:'standard',cats:['iphone16','standard'],color:'Xanh lưu ly',storage:'128GB',stock:15,desc:'Lựa chọn cân bằng giữa hiệu năng, camera và giá bán.',img:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'},
 {id:4,name:'Ốp lưng iPhone MagSafe',price:490000,old:690000,type:'accessories',cats:['accessories'],color:'Trong suốt',storage:'',stock:30,desc:'Ốp lưng tương thích MagSafe, bảo vệ thiết bị trong quá trình sử dụng.',img:'https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?auto=format&fit=crop&w=500&q=85'}
 ];
+try{
+ const managed=JSON.parse(localStorage.getItem('istore_products_v1')||'null');
+ if(Array.isArray(managed)&&managed.length){
+  products=managed.map((p,i)=>{const cat=String(p.category||'iPhone').toLowerCase();let cats=[];if(cat.includes('17'))cats.push('iphone17');if(cat.includes('16'))cats.push('iphone16');if(cat.includes('pro'))cats.push('pro');if(cat.includes('tiêu chuẩn')||cat.includes('standard'))cats.push('standard');if(cat.includes('phụ kiện')||cat.includes('access'))cats.push('accessories');if(!cats.length)cats=['all'];return{id:i,name:p.name,price:Number(p.price)||0,old:0,type:cats[0],cats,color:p.detail||'Chính hãng',storage:'',stock:Number(p.stock)||0,desc:p.detail||p.name,img:p.image||'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'}});
+ }
+}catch(e){}
 let cart={};try{cart=JSON.parse(localStorage.getItem('istore_cart_v1'))||{}}catch(e){}
 let activeFilter='all',searchTerm='';
 const money=n=>Number(n).toLocaleString('vi-VN')+'₫';
