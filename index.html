@@ -89,10 +89,10 @@ function closeDetail(){document.getElementById('detailOverlay').classList.remove
 async function checkout(){
  const lines=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id===Number(id));return p?p.name+' × '+q:''}).filter(Boolean).join('\n');
  const total=Object.entries(cart).reduce((s,[id,q])=>s+(products.find(p=>p.id===Number(id))?.price||0)*q,0);
- const name=prompt('Tên người nhận hàng:');if(!name)return;const phone=prompt('Số điện thoại:');if(!phone)return;const address=prompt('Địa chỉ giao hàng:');if(!address)return;
+ const name=prompt('Tên người nhận hàng:');if(!name)return;const phone=prompt('Số điện thoại:');if(!phone)return;const address=prompt('Địa chỉ giao hàng:');if(!address)return;const coupon=prompt('Mã giảm giá (để trống nếu không có):')||'';
  if(!window.IStoreAPI?.configured()){notify('API cửa hàng chưa được cấu hình. Chưa tạo đơn hàng.');return}
  const items=Object.entries(cart).map(([key,qty])=>{const p=products.find(x=>String(x.sku||'')===String(key))||products.find(x=>x.id===Number(key));return p?{sku:p.sku,qty}:null}).filter(Boolean);
- try{const result=await IStoreAPI.createOrder({customer:name,phone,address,items});cart={};localStorage.removeItem('istore_cart_v1');updateCart();closeCart();notify('Đã gửi đơn '+result.orderId+' thành công.');await loadStorefrontData()}catch(err){notify('Không tạo được đơn: '+err.message)}
+ try{const result=await IStoreAPI.createOrder({customer:name,phone,address,coupon,items});cart={};localStorage.removeItem('istore_cart_v1');updateCart();closeCart();notify('Đã gửi đơn '+result.orderId+' thành công. Tổng thanh toán: '+money(result.total));await loadStorefrontData()}catch(err){notify('Không tạo được đơn: '+err.message)}
 }
 function notifyCheckout(){notify('Đơn hàng demo được lưu trên thiết bị này, chưa gửi tới cửa hàng.')}
 document.querySelectorAll('#categoryChips [data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('#categoryChips .chip').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
