@@ -69,7 +69,7 @@ const money=n=>Number(n).toLocaleString('vi-VN')+'₫';
 function notify(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
 function openProductPage(id){const p=products.find(x=>x.id===id);window.location.href='product.html?sku='+encodeURIComponent(p?.sku||'')+'&id='+encodeURIComponent(id)}
 function renderProducts(){
- const grid=document.getElementById('productgrid');let list=products.filter(p=>(activeFilter==='all'||p.cats.includes(activeFilter))&&p.name.toLowerCase().includes(searchTerm));
+ const grid=document.getElementById('productgrid');let list=products.filter(p=>(activeFilter==='all'||(activeFilter.startsWith('category:')?String(p.category||'').toLowerCase()===activeFilter.slice(9):p.cats.includes(activeFilter)))&&p.name.toLowerCase().includes(searchTerm));
  const sort=document.getElementById('sortProducts')?.value||'featured';
  if(sort==='priceAsc')list.sort((a,b)=>a.price-b.price);if(sort==='priceDesc')list.sort((a,b)=>b.price-a.price);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'vi'));
  grid.innerHTML=list.length?list.map(p=>'<article class="product" role="link" tabindex="0" onclick="openProductPage('+p.id+')"><div class="tag">'+(p.stock?'CÒN HÀNG':'HẾT HÀNG')+'</div><div class="pimg"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="pname">'+p.name+'</div><div class="spec">'+p.color+' • '+p.storage+'</div><div><span class="price">'+money(p.price)+'</span>'+(p.old?'<span class="old">'+money(p.old)+'</span>':'')+'</div><div class="install">'+(p.stock?'Có sẵn '+p.stock+' sản phẩm':'Tạm hết hàng')+'</div><div class="buyrow"><button class="buy" '+(!p.stock?'disabled':'')+' onclick="event.stopPropagation();addCart('+p.id+')">Thêm vào giỏ</button><button class="detail" onclick="event.stopPropagation();openProductPage('+p.id+')">Chi tiết</button></div></article>').join(''):'<div class="empty" style="grid-column:1/-1">Không tìm thấy sản phẩm phù hợp.</div>';
@@ -95,16 +95,16 @@ async function checkout(){
  try{const result=await IStoreAPI.createOrder({customer:name,phone,address,coupon,items});cart={};localStorage.removeItem('istore_cart_v1');updateCart();closeCart();notify('Đã gửi đơn '+result.orderId+' thành công. Tổng thanh toán: '+money(result.total));await loadStorefrontData()}catch(err){notify('Không tạo được đơn: '+err.message)}
 }
 function notifyCheckout(){notify('Đơn hàng demo được lưu trên thiết bị này, chưa gửi tới cửa hàng.')}
-document.querySelectorAll('#categoryChips [data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('#categoryChips .chip').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
+function renderCategoryChips(cats){const host=document.getElementById('categoryChips');if(!host)return;host.innerHTML='<button class="chip active" data-filter="all">Tất cả</button>'+(cats||[]).map(x=>'<button class="chip" data-filter="category:'+String(x.name).toLowerCase().replace(/[&<>\"]+/g,'')+'">'+String(x.name).replace(/[&<>\"]+/g,'')+'</button>').join('');host.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;host.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}))}
 document.getElementById('sortProducts').addEventListener('change',renderProducts);
 document.getElementById('search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
 async function loadStorefrontData(){
  if(window.IStoreAPI?.configured()){
   try{
-   const [remoteProducts,remoteSite,remoteSettings]=await Promise.all([IStoreAPI.products(),IStoreAPI.site(),IStoreAPI.publicSettings()]);
+   const [remoteProducts,remoteSite,remoteSettings,remoteCategories]=await Promise.all([IStoreAPI.products(),IStoreAPI.site(),IStoreAPI.publicSettings(),IStoreAPI.publicCategories()]);
    products=remoteProducts.map((p,i)=>{const cat=String(p.category||'').toLowerCase();let cats=[];if(cat.includes('17'))cats.push('iphone17');if(cat.includes('16'))cats.push('iphone16');if(cat.includes('pro'))cats.push('pro');if(cat.includes('tiêu chuẩn')||cat.includes('standard'))cats.push('standard');if(cat.includes('phụ kiện')||cat.includes('access'))cats.push('accessories');if(!cats.length)cats=['all'];return{...p,id:i,sku:p.sku,type:cats[0],cats,color:p.detail||'Chính hãng',storage:p.storage||'',desc:p.description||p.detail||p.name,img:p.image||''}});
    localStorage.setItem('istore_products_v1',JSON.stringify(remoteProducts));
-   localStorage.setItem('istore_site_published_v1',JSON.stringify(remoteSite||{}));applyStoreSettings(remoteSettings);
+   localStorage.setItem('istore_site_published_v1',JSON.stringify(remoteSite||{}));applyStoreSettings(remoteSettings);renderCategoryChips(remoteCategories);
   }catch(err){notify('Không tải được dữ liệu cửa hàng: '+err.message);products=[]}
  }
  applySiteSettings();renderProducts();updateCart();
