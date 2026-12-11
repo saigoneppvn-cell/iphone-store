@@ -60,7 +60,7 @@ function applySiteSettings(){
  const productsTitle=document.querySelector('#products h2');if(productsTitle&&site.productsTitle)productsTitle.textContent=site.productsTitle;
  const footer=document.querySelector('.footin>div:first-child p');if(footer&&site.footer)footer.textContent=site.footer;
  const hero=document.querySelector('.hero-main');if(hero&&site.banner)hero.style.backgroundImage='linear-gradient(100deg,#111827dd,#30374799),url("'+String(site.banner).replace(/["\\]/g,'')+'")';
- const nav=document.querySelector('.navin');if(nav&&site.menu){nav.innerHTML=site.menu.split('|').map((label,i)=>'<a href="'+(i===0?'#':'#products')+'">'+String(label).trim().replace(/[&<>"]/g,'')+'</a>').join('')}
+ const nav=document.querySelector('.navin');if(nav&&site.menu){nav.innerHTML=site.menu.split('|').map((label,i)=>{const name=String(label).trim(),page=(site.pages||[]).find(x=>String(x.title||'').toLowerCase()===name.toLowerCase()||String(x.slug||'').toLowerCase()===name.toLowerCase()),href=page?'page.html?slug='+encodeURIComponent(page.slug):(i===0?'#':'#products');return '<a href="'+href+'">'+name.replace(/[&<>"]/g,'')+'</a>'}).join('')}
 }
 let cart={};try{cart=JSON.parse(localStorage.getItem('istore_cart_v1'))||{}}catch(e){}
 let activeFilter='all',searchTerm='';
