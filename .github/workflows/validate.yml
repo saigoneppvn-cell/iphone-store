@@ -3,7 +3,7 @@ on:
   push:
     branches: [feature/full-commerce-foundation]
   pull_request:
-    branches: [feature/full-commerce-foundation]
+    branches: [main, feature/full-commerce-foundation]
   workflow_dispatch:
 jobs:
   syntax:
