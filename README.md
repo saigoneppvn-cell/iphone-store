@@ -6,6 +6,11 @@ Dự án website cửa hàng iPhone, đang trong giai đoạn hoàn thiện giao
 - Bản demo tĩnh: nhánh `main`, GitHub Pages.
 - Bản thương mại đang phát triển: `feature/full-commerce-foundation`.
 
+## Giao diện cửa hàng và quản trị
+- `index.html`: trang chủ, tìm kiếm, lọc/sắp xếp sản phẩm và giỏ hàng.
+- `product.html`: trang chi tiết gồm thư viện ảnh, video, mô tả, điểm nổi bật, thông số kỹ thuật và đánh giá có kiểm duyệt.
+- `admin.html`: quản lý sản phẩm; biên tập mô tả, thông số, gallery, video và duyệt đánh giá.
+
 ## Giao diện quản trị
 - `admin.html`: dashboard quản trị cửa hàng.
 - `content-studio.html`: CMS / Website Builder responsive, chỉnh sửa nội dung trang chủ, header, menu, banner, khu vực sản phẩm, footer, trang/bài viết, thư viện media và màu giao diện.
@@ -13,7 +18,7 @@ Dự án website cửa hàng iPhone, đang trong giai đoạn hoàn thiện giao
 
 Mở [Content Studio](content-studio.html) trên nhánh `feature/full-commerce-foundation`.
 
-**Lưu ý:** Content Studio hiện là giao diện biên tập và xem trước. Bản nháp lưu trong localStorage của trình duyệt; chưa đồng bộ giữa thiết bị. Upload ảnh mới hiện chỉ xem trước trong phiên, chưa lưu file lên máy chủ. Xuất bản thật chưa bật vì backend/CMS API và đăng nhập quản trị chưa hoàn tất.
+**Lưu ý:** Content Studio hiện là giao diện biên tập và xem trước. Bản nháp và trạng thái áp dụng nội dung hiện lưu trong localStorage của trình duyệt. Xem trước có thể đọc bản nháp; áp dụng chỉ thay đổi trang chủ trên cùng trình duyệt/origin, không phải xuất bản online. Upload ảnh mới hiện chỉ xem trước trong phiên, chưa lưu file lên máy chủ.
 
 ## Kiến trúc dữ liệu mục tiêu
 Website và trang quản trị → backend xác thực/phân quyền → Google Sheets của chủ cửa hàng. Hình ảnh lưu ở dịch vụ lưu trữ file riêng; Google Sheets lưu URL và metadata. Không đưa thông tin xác thực Google hoặc khóa bí mật vào mã JavaScript chạy trên trình duyệt.
