@@ -78,7 +78,7 @@ document.querySelectorAll("[data-section]").forEach(b=>b.addEventListener("click
 function device(d){$("sitePreview").className="site "+d;$("desktopBtn").classList.toggle("active",d==="desktop");$("phoneBtn").classList.toggle("active",d==="phone")}
 function saveDraft(){localStorage.setItem("istore-cms-draft",JSON.stringify(data));$("draftStatus").textContent="Đã lưu nháp trên thiết bị";toast("Đã lưu bản nháp trên thiết bị này.")}
 function preview(){window.open("index.html?preview=local","_blank")}
-function publishInfo(){alert("Chưa thể xuất bản thật: dự án chưa có backend/CMS API và cơ chế lưu trữ nội dung dùng chung. Bản nháp hiện chỉ lưu trên trình duyệt này. Cần hoàn tất đăng nhập quản trị, API, lưu ảnh và đồng bộ dữ liệu trước khi bật xuất bản.");}
+function publishInfo(){if(!confirm("Áp dụng nội dung này lên trang chủ trong trình duyệt hiện tại? Việc này CHƯA xuất bản lên website công khai hoặc đồng bộ sang thiết bị khác."))return;localStorage.setItem("istore_site_published_v1",JSON.stringify(data));$("draftStatus").textContent="Đã áp dụng trên trình duyệt này · chưa publish online";toast("Đã áp dụng nội dung cho trang chủ trên thiết bị này. Chưa xuất bản online.");}
 function resetDraft(){if(!confirm("Khôi phục nội dung mẫu? Bản nháp cục bộ hiện tại sẽ bị xóa."))return;data={...defaults};localStorage.removeItem("istore-cms-draft");renderFields();updatePreview();$("draftStatus").textContent="Bản mẫu"}
 function useAsset(){const f=$("assetFile");if(f&&f.files[0]){data.banner=$("assetPreview").src;updatePreview();toast("Đã áp dụng ảnh vào bản xem trước.")}else toast("Chọn ảnh trước.");}
 renderFields();updatePreview();
