@@ -1,4 +1,4 @@
-name: Validate all storefront and Apps Script integration files
+name: Validate storefront, admin, CMS and Supabase client
 on:
   push:
     branches: [feature/full-commerce-foundation]
@@ -26,11 +26,11 @@ jobs:
                   path = pathlib.Path(f'/tmp/{pathlib.Path(name).stem}-{i}.js')
                   path.write_text(block)
                   print(path)
-          for name in ['assets/js/api-client.js', 'assets/js/api-config.js', 'backend/apps-script/Code.gs']:
+          for name in ['assets/js/api-client.js', 'assets/js/api-config.js']:
               path = pathlib.Path('/tmp/' + pathlib.Path(name).name + '.js')
               path.write_text(pathlib.Path(name).read_text())
               print(path)
           PY
-          for file in /tmp/index-*.js /tmp/product-*.js /tmp/admin-*.js /tmp/content-studio-*.js /tmp/api-client.js /tmp/api-config.js /tmp/Code.gs.js; do
+          for file in /tmp/index-*.js /tmp/product-*.js /tmp/admin-*.js /tmp/content-studio-*.js /tmp/api-client.js /tmp/api-config.js; do
             node --check "$file"
           done
