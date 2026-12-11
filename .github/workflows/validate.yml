@@ -1,4 +1,4 @@
-name: Validate storefront and admin scripts
+name: Validate storefront, product detail and admin scripts
 on:
   push:
     branches: [feature/full-commerce-foundation]
