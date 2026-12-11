@@ -1,4 +1,4 @@
-name: Validate storefront, admin, API client and Apps Script backend
+name: Validate all storefront and Apps Script integration files
 on:
   push:
     branches: [feature/full-commerce-foundation]
