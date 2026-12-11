@@ -1,4 +1,5 @@
 name: Deploy iSTORE production website to GitHub Pages
+# Redeploy after unified admin and responsive storefront updates.
 on:
   push:
     branches: [main]
