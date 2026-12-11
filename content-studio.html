@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iSTORE Studio — Quản trị nội dung</title>
+<style>
+:root{--ink:#17191d;--muted:#737985;--line:#e7e9ed;--bg:#f4f5f7;--blue:#2463eb;--nav:#151922;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;background:#eef1f6;color:#20242b;font-weight:600}button.primary{background:var(--blue);color:white}button.ghost{background:white;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not--allowed}.app{min-height:100vh;display:grid;grid-template-columns:236px 1fr}.side{background:var(--nav);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:22px}.brand{font-size:18px;font-weight:800;padding:0 10px}.brand small{display:block;color:#9299a7;font-size:11px;font-weight:500;margin-top:4px}.navgroup{display:grid;gap:5px}.navlabel{font-size:10px;color:#818a9a;text-transform:uppercase;letter-spacing:1.2px;padding:0 11px 5px}.navitem{color:#c5cad3;background:transparent;text-align:left;padding:11px;border-radius:9px}.navitem.active,.navitem:hover{background:#293142;color:#fff}.sidefoot{margin-top:auto;color:#9299a7;font-size:11px;padding:10px}.main{min-width:0}.top{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;gap:12px}.crumb{font-weight:700}.topright{display:flex;gap:8px;align-items:center}.status{font-size:12px;color:#9a6411;background:#fff4db;padding:7px 10px;border-radius:20px}.content{padding:24px;max-width:1600px;margin:auto}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.heading h1{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.workspace{display:grid;grid-template-columns:245px minmax(330px,1fr) 310px;gap:15px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.panelhead{padding:15px 16px;border-bottom:1px solid var(--line);font-weight:750;display:flex;justify-content:space-between;align-items:center}.panelbody{padding:14px}.tree{display:grid;gap:5px}.tree button{width:100%;text-align:left;background:white;font-weight:500;padding:10px;border:1px solid transparent}.tree button.active{background:#eef4ff;border-color:#c9d9ff;color:#174fc5}.tree .child{padding-left:26px;color:#687181}.tag{font-size:10px;color:#697386;background:#f0f2f5;border-radius:5px;padding:3px 6px;float:right}.editor label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}.editor input,.editor textarea,.editor select{width:100%;border:1px solid #dfe3e9;border-radius:8px;padding:10px;background:white;outline:none}.editor input:focus,.editor textarea:focus{border-color:#8baeff}.editor textarea{min-height:75px;resize:vertical}.hint{font-size:11px;color:#858c98;margin-top:5px;line-height:1.5}.previewwrap{background:#e9ecf1;padding:13px;min-height:650px}.previewbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}.devices{display:flex;background:#f0f2f5;padding:3px;border-radius:9px}.devices button{padding:7px 10px;background:transparent;font-size:12px}.devices button.active{background:white;box-shadow:0 1px 4px #0001}.site{margin:auto;background:#fff;min-height:570px;max-width:100%;border-radius:7px;overflow:hidden;box-shadow:0 6px 25px #18203318;transition:width .2s}.site.phone{width:375px;max-width:100%}.site.desktop{width:100%}.sitehead{padding:14px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;font-weight:800}.sitehead span{font-size:11px;color:#777;font-weight:500}.hero{margin:16px;background:#f2f4f7;border-radius:9px;padding:24px;min-height:165px;display:flex;align-items:center;justify-content:space-between;gap:10px}.hero h2{font-size:25px;margin:0 0 8px}.hero p{color:#687080;margin:0 0 13px;font-size:12px}.hero img{width:38%;max-height:120px;object-fit:contain}.products{padding:0 16px 20px}.products h3{font-size:16px}.productgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.phone .productgrid{grid-template-columns:repeat(2,1fr)}.product{border:1px solid #eee;border-radius:8px;padding:9px;font-size:11px}.product img{width:100%;height:90px;object-fit:contain;background:#f8f8f8}.product b{display:block;margin:6px 0}.product small{color:#d22;font-weight:700}.sitefooter{padding:16px;background:#171b24;color:white;font-size:11px}.assetbox{border:1px dashed #cbd2dc;border-radius:9px;padding:13px;text-align:center}.assetbox img{max-width:100%;max-height:90px;object-fit:contain;display:block;margin:8px auto}.assetbox input{font-size:11px}.mini{font-size:11px;color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f3dfb2;color:#805b13;padding:11px;border-radius:9px;font-size:12px;line-height:1.5;margin-top:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202631;color:white;padding:11px 16px;border-radius:9px;display:none;z-index:10}.hidden{display:none!important}
+@media(max-width:1100px){.workspace{grid-template-columns:210px minmax(300px,1fr)}.rightpanel{grid-column:1/-1}.rightpanel .panelbody{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rightpanel .notice{grid-column:1/-1}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.side{padding:10px;display:block}.brand{padding:8px}.navgroup{display:flex;overflow:auto;gap:5px}.navlabel,.sidefoot{display:none}.navitem{white-space:nowrap;font-size:12px;padding:9px}.top{height:56px;padding:0 13px}.content{padding:14px}.heading{display:block}.heading h1{font-size:21px}.actions{margin-top:13px}.workspace{grid-template-columns:1fr}.rightpanel{grid-column:auto}.rightpanel .panelbody{display:block}.previewwrap{min-height:0;padding:8px}.site{min-height:520px}.site.phone{width:100%;max-width:375px}.panelhead{padding:12px}.panelbody{padding:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand">iSTORE <small>CONTENT STUDIO</small></div>
+<div class="navgroup"><div class="navlabel">Website builder</div>
+<button class="navitem active" data-section="home">▦ Trang chủ</button>
+<button class="navitem" data-section="header">▤ Header & menu</button>
+<button class="navitem" data-section="products">▣ Khu vực sản phẩm</button>
+<button class="navitem" data-section="footer">▤ Footer</button>
+<button class="navitem" data-section="pages">▧ Trang & bài viết</button>
+<button class="navitem" data-section="assets">▧ Thư viện hình ảnh</button>
+<button class="navitem" data-section="theme">◐ Giao diện & màu sắc</button>
+</div>
+<div class="navgroup"><div class="navlabel">Quản trị cửa hàng</div>
+<button class="navitem" onclick="toast('Mở module quản lý sản phẩm từ dashboard quản trị.')">Sản phẩm & danh mục</button>
+<button class="navitem" onclick="toast('Mở module quản lý đơn hàng từ dashboard quản trị.')">Đơn hàng</button>
+</div>
+<div class="sidefoot">Bản thiết kế CMS • Responsive</div>
+</aside>
+<main class="main">
+<header class="top"><div class="crumb">Quản trị / Website Builder</div><div class="topright"><span class="status" id="draftStatus">Bản nháp cục bộ</span><button class="ghost" onclick="preview()">Xem trước</button></div></header>
+<div class="content">
+<div class="heading"><div><h1>Trình tùy biến website</h1><div class="sub">Chỉnh sửa nội dung, hình ảnh và bố cục cho toàn bộ website.</div></div><div class="actions"><button class="ghost" onclick="resetDraft()">Khôi phục mẫu</button><button class="ghost" onclick="saveDraft()">Lưu bản nháp</button><button class="primary" onclick="publishInfo()">Xuất bản website ↗</button></div></div>
+<div class="workspace">
+<section class="panel"><div class="panelhead">Cấu trúc website <span class="tag">7 khu vực</span></div><div class="panelbody"><div class="tree">
+<button class="active" data-section="home">⌂ Trang chủ <span class="tag">3 khối</span></button>
+<button data-section="header">Header & menu</button>
+<button class="child" data-section="hero">↳ Banner chính</button>
+<button class="child" data-section="products">↳ Sản phẩm nổi bật</button>
+<button class="child" data-section="footer">↳ Chân trang</button>
+<button data-section="pages">Trang & bài viết</button>
+<button data-section="assets">Thư viện media</button>
+<button data-section="theme">Thiết kế tổng thể</button>
+</div><div class="notice">Chọn một khu vực để sửa. Các thay đổi sẽ cập nhật ngay ở khung xem trước bên cạnh.</div></div></section>
+<section class="panel editor"><div class="panelhead"><span id="editorTitle">Nội dung trang chủ</span><span class="tag">Trình chỉnh sửa</span></div><div class="panelbody" id="fields"></div></section>
+<section class="panel rightpanel"><div class="panelhead">Xem trước trực tiếp <span class="tag">Live preview</span></div><div class="panelbody previewwrap"><div class="previewbar"><span class="mini">Kích thước hiển thị</span><div class="devices"><button id="desktopBtn" class="active" onclick="device('desktop')">▰ PC</button><button id="phoneBtn" onclick="device('phone')">▯ Mobile</button></div></div>
+<div class="site desktop" id="sitePreview"><div class="sitehead"><div id="pvLogo">iSTORE</div><span id="pvMenu">iPhone　Mac　iPad　Phụ kiện</span></div><div class="hero"><div><h2 id="pvTitle">Khám phá iPhone mới</h2><p id="pvDesc">Công nghệ đỉnh cao, trải nghiệm khác biệt.</p><button class="primary" id="pvCta">Mua ngay</button></div><img id="pvBanner" alt="Banner website" src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"></div><div class="products"><h3 id="pvProductsTitle">Sản phẩm nổi bật</h3><div class="productgrid"><div class="product"><img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300"><b>iPhone 16 Pro</b><small>29.990.000₫</small></div><div class="product"><img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300"><b>iPhone 16</b><small>22.990.000₫</small></div><div class="product"><img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300"><b>Phụ kiện Apple</b><small>Từ 490.000₫</small></div></div></div><div class="sitefooter" id="pvFooter">iSTORE · Chính sách bảo hành · Liên hệ</div></div></div></section>
+</div>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const defaults={logo:"iSTORE",menu:"iPhone | Mac | iPad | Phụ kiện | Tin tức",title:"Khám phá iPhone mới",desc:"Công nghệ đỉnh cao, trải nghiệm khác biệt.",cta:"Mua ngay",banner:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",productsTitle:"Sản phẩm nổi bật",footer:"iSTORE · Chính sách bảo hành · Liên hệ",pageTitle:"Tin công nghệ mới nhất",pageBody:"Cập nhật tin tức, thủ thuật và đánh giá sản phẩm Apple.",primary:"#2463eb",background:"#f2f4f7"};
+let data={...defaults};let current="home";let saved=localStorage.getItem("istore-cms-draft");if(saved){try{data={...defaults,...JSON.parse(saved)}}catch(e){}}
+const $=id=>document.getElementById(id);
+function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2300)}
+function field(label,key,value,type="input",hint=""){return '<label>'+label+'</label>'+(type==="textarea"?'<textarea data-key="'+key+'">'+esc(value)+'</textarea>':'<input data-key="'+key+'" value="'+esc(value)+'">')+(hint?'<div class="hint">'+hint+'</div>':"")}
+function esc(s){return String(s??"").replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function renderFields(){let html="",title="";switch(current){
+case"home":case"hero":title="Trang chủ · Banner chính";html=field("Tiêu đề banner","title",data.title)+field("Mô tả","desc",data.desc,"textarea")+field("Nội dung nút","cta",data.cta)+field("Đường dẫn ảnh banner","banner",data.banner,"input","Dán URL ảnh công khai. Có thể thay ảnh bằng URL từ thư viện media.");break;
+case"header":title="Header & điều hướng";html=field("Tên thương hiệu / logo dạng chữ","logo",data.logo)+field("Các mục menu (ngăn cách bằng dấu |)","menu",data.menu,"textarea")+field("URL logo hình ảnh (nếu có)","logoUrl",data.logoUrl||"");break;
+case"products":title="Khu vực sản phẩm";html=field("Tiêu đề khu vực","productsTitle",data.productsTitle)+field("Mô tả khu vực","productsDesc",data.productsDesc||"");break;
+case"footer":title="Chân trang";html=field("Nội dung chân trang","footer",data.footer,"textarea");break;
+case"pages":title="Trang & bài viết";html=field("Tiêu đề trang / bài viết","pageTitle",data.pageTitle)+field("Nội dung","pageBody",data.pageBody,"textarea")+field("Tên đường dẫn (slug)","pageSlug",data.pageSlug||"tin-cong-nghe");html+='<div class="hint">Bản thiết kế hỗ trợ biên tập nội dung trang. Danh sách bài viết, phân loại và lưu trữ dữ liệu sẽ kết nối backend ở giai đoạn tích hợp.</div>';break;
+case"assets":title="Thư viện hình ảnh";html='<div class="assetbox"><b>Thêm ảnh vào thư viện xem trước</b><p class="mini">Chọn ảnh từ điện thoại hoặc máy tính.</p><input type="file" id="assetFile" accept="image/*"><img id="assetPreview" src="'+esc(data.banner)+'" alt="Ảnh hiện tại"><button class="ghost" onclick="useAsset()">Dùng ảnh này làm banner</button></div>'+field("URL ảnh đang dùng","banner",data.banner);break;
+case"theme":title="Thiết kế tổng thể";html=field("Màu chủ đạo (HEX)","primary",data.primary)+field("Màu nền banner (HEX)","background",data.background)+ '<div class="hint">Thiết lập màu được áp dụng ngay trong khung xem trước. Các thành phần nâng cao như font, khoảng cách và mẫu bố cục sẽ được bổ sung theo hệ thống theme.</div>';break;
+}
+$("editorTitle").textContent=title;$("fields").innerHTML=html;
+document.querySelectorAll("[data-key]").forEach(el=>el.addEventListener("input",()=>{data[el.dataset.key]=el.value;updatePreview()}));
+const file=$("assetFile");if(file)file.addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);$("assetPreview").src=url;data.banner=url;updatePreview()});
+}
+function updatePreview(){$("pvLogo").textContent=data.logo;$("pvMenu").textContent=data.menu.replaceAll("|","　");$("pvTitle").textContent=data.title;$("pvDesc").textContent=data.desc;$("pvCta").textContent=data.cta;$("pvBanner").src=data.banner;$("pvProductsTitle").textContent=data.productsTitle;$("pvFooter").textContent=data.footer;document.querySelector(".hero").style.background=data.background||defaults.background;document.querySelector(".hero button").style.background=data.primary||defaults.primary;$("draftStatus").textContent="Có thay đổi chưa lưu"}
+function selectSection(s){current=s;document.querySelectorAll("[data-section]").forEach(b=>b.classList.toggle("active",b.dataset.section===s));renderFields()}
+document.querySelectorAll("[data-section]").forEach(b=>b.addEventListener("click",()=>selectSection(b.dataset.section)));
+function device(d){$("sitePreview").className="site "+d;$("desktopBtn").classList.toggle("active",d==="desktop");$("phoneBtn").classList.toggle("active",d==="phone")}
+function saveDraft(){localStorage.setItem("istore-cms-draft",JSON.stringify(data));$("draftStatus").textContent="Đã lưu nháp trên thiết bị";toast("Đã lưu bản nháp trên thiết bị này.")}
+function preview(){window.open("index.html?preview=local","_blank")}
+function publishInfo(){alert("Chưa thể xuất bản thật: dự án chưa có backend/CMS API và cơ chế lưu trữ nội dung dùng chung. Bản nháp hiện chỉ lưu trên trình duyệt này. Cần hoàn tất đăng nhập quản trị, API, lưu ảnh và đồng bộ dữ liệu trước khi bật xuất bản.");}
+function resetDraft(){if(!confirm("Khôi phục nội dung mẫu? Bản nháp cục bộ hiện tại sẽ bị xóa."))return;data={...defaults};localStorage.removeItem("istore-cms-draft");renderFields();updatePreview();$("draftStatus").textContent="Bản mẫu"}
+function useAsset(){const f=$("assetFile");if(f&&f.files[0]){data.banner=$("assetPreview").src;updatePreview();toast("Đã áp dụng ảnh vào bản xem trước.")}else toast("Chọn ảnh trước.");}
+renderFields();updatePreview();
+</script>
+</body></html>
