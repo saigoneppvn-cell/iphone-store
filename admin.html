@@ -59,7 +59,7 @@ function renderOrders(){
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){renderProducts();renderOrders()}
-render();
+render();save();
 document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-edit-product'))openForm('products',+b.dataset.editProduct);
