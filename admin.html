@@ -66,12 +66,12 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function render(){renderProducts();renderOrders();renderReviews()}
 render();
 async function initAdmin(){
- if(!window.IStoreAPI?.configured()){alert('Chưa cấu hình API. Admin đang ở chế độ chỉ xem giao diện, mọi thao tác lưu bị khóa.');return}
+ if(!window.IStoreAPI?.configured()){data.products=[];data.orders=[];data.reviews=[];render();alert('Chưa cấu hình API. Admin chưa tải dữ liệu cửa hàng; mọi thao tác lưu bị khóa.');return}
  try{
   let token=IStoreAPI.sessionToken();
-  if(!token){const password=prompt('Nhập mật khẩu quản trị iSTORE:');if(!password)return;await IStoreAPI.login(password)}
+  if(!token){const password=prompt('Nhập mật khẩu quản trị iSTORE:');if(!password){data.products=[];data.orders=[];data.reviews=[];render();return}await IStoreAPI.login(password)}
   const remote=await IStoreAPI.adminBootstrap();data.products=remote.products;data.orders=remote.orders;data.reviews=remote.reviews;save();render();
- }catch(err){IStoreAPI.logout();alert('Không thể đăng nhập/tải dữ liệu: '+err.message)}
+ }catch(err){IStoreAPI.logout();data.products=[];data.orders=[];data.reviews=[];render();alert('Không thể đăng nhập/tải dữ liệu: '+err.message)}
 }
 initAdmin();
 document.addEventListener('click',e=>{
