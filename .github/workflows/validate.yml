@@ -1,0 +1,32 @@
+name: Validate storefront and admin scripts
+on:
+  push:
+    branches: [feature/full-commerce-foundation]
+  pull_request:
+    branches: [feature/full-commerce-foundation]
+  workflow_dispatch:
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extract and validate inline JavaScript
+        run: |
+          python - <<'PY'
+          import re, pathlib
+          for name in ['index.html', 'admin.html', 'content-studio.html']:
+              source = pathlib.Path(name).read_text()
+              blocks = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', source, re.I)
+              if not blocks:
+                  raise SystemExit(f'No inline script found in {name}')
+              for i, block in enumerate(blocks):
+                  path = pathlib.Path(f'/tmp/{pathlib.Path(name).stem}-{i}.js')
+                  path.write_text(block)
+                  print(path)
+          PY
+          for file in /tmp/index-*.js /tmp/admin-*.js /tmp/content-studio-*.js; do
+            node --check "$file"
+          done
