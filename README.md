@@ -1,37 +1,33 @@
 # iSTORE — Website bán iPhone
 
-Dự án website bán iPhone, đang triển khai nền tảng dữ liệu dùng chung.
+Website bán iPhone responsive, dùng chung một nguồn dữ liệu Supabase cho cửa hàng, quản trị và CMS.
 
-## Nhánh
-- Bản demo tĩnh: main (GitHub Pages).
-- Bản tích hợp backend: feature/full-commerce-foundation.
+## Các giao diện
+- `index.html`: trang cửa hàng, tìm kiếm, danh mục động, giỏ hàng, checkout COD và mã giảm giá.
+- `product.html`: chi tiết sản phẩm, gallery, video, thông số kỹ thuật, đánh giá.
+- `admin.html`: đăng nhập, dashboard dữ liệu thật, CRUD sản phẩm/danh mục/coupon, quản lý đơn hàng, khách hàng, đánh giá và cài đặt cửa hàng.
+- `content-studio.html`: CMS chỉnh logo, banner, menu, nội dung trang chủ, ưu đãi, màu sắc, trang/bài viết; lưu nháp và xuất bản.
+- `page.html`: hiển thị trang/bài viết do CMS xuất bản.
 
-## Giao diện
-- index.html: storefront, tìm kiếm, lọc/sắp xếp, giỏ hàng và checkout.
-- product.html: chi tiết sản phẩm, thư viện ảnh, video, thông số kỹ thuật, đánh giá.
-- admin.html: quản lý sản phẩm, đơn hàng và duyệt đánh giá.
-- content-studio.html: CMS, lưu nháp, xem trước, xuất bản nội dung và upload media.
+## Backend
+- Supabase project: Singapore.
+- PostgreSQL: sản phẩm, danh mục, đơn hàng, order items, coupon, review, site content, profiles, store settings.
+- Supabase Auth: đăng nhập Admin/CMS.
+- Supabase Storage: bucket `istore-media`, ảnh công khai đọc được; upload chỉ dành cho staff/admin; giới hạn 8 MB.
+- RLS: kiểm soát truy cập theo vai trò.
+- Checkout: RPC `create_store_order` khóa tồn kho, xác thực số lượng, tự tính giá, áp dụng coupon và ghi đơn trong một transaction.
+- Frontend chỉ sử dụng publishable key. Không bao giờ đưa service-role/secret key vào trình duyệt hoặc GitHub.
 
-## Backend và dữ liệu
-- backend/apps-script/Code.gs: Google Apps Script Web App API.
-- Google Sheets: Products, Orders, Reviews, Site, Media.
-- Google Drive: thư mục lưu ảnh upload.
-- assets/js/api-client.js: client API dùng chung.
-- assets/js/api-config.js: URL Web App; hiện để trống cho đến khi chủ tài khoản Google triển khai backend.
+## Nhánh và xuất bản
+- `main`: bản GitHub Pages hiện tại, không tự động thay đổi trong quá trình phát triển.
+- `feature/full-commerce-foundation`: nhánh đang hoàn thiện tích hợp Supabase.
+- Chỉ đưa feature lên main sau khi kiểm thử và xác nhận bản phát hành.
 
-Hướng dẫn triển khai backend bằng tài khoản Google hiện tại: [backend/README.md](backend/README.md).
+## Cấu hình
+Xem [backend/README.md](backend/README.md) để biết cách đăng nhập, cấu hình Supabase, CMS và triển khai.
 
-## Trạng thái thực tế
-
-Mã backend và kết nối giao diện đã được thêm trên nhánh feature. Chưa thể gọi là live vì Apps Script Web App chưa được tạo/deploy, Google Sheet/Drive chưa được cấp quyền, và URL /exec chưa được nhập vào api-config.js. Khi API chưa cấu hình, admin sẽ khóa thao tác lưu; checkout và gửi đánh giá không giả vờ ghi nhận đơn/đánh giá.
-
-Giỏ hàng vẫn lưu cục bộ trong trình duyệt. Dữ liệu sản phẩm, đơn hàng, đánh giá và nội dung xuất bản sẽ dùng Google Sheets khi backend được triển khai và URL API được cấu hình.
-
-## Quy trình đưa lên production
-1. Làm theo backend/README.md để tạo Sheets/Drive và deploy Apps Script Web App.
-2. Cập nhật assets/js/api-config.js bằng URL /exec.
-3. Kiểm tra health, đăng nhập Admin, tạo/sửa sản phẩm, xem trang chi tiết, duyệt review, tạo đơn và publish CMS.
-4. Kiểm thử trên Android và PC, kiểm tra quota, quyền Drive và khôi phục dữ liệu.
-5. Sau khi đạt kiểm thử mới merge feature branch vào main và deploy GitHub Pages.
-
-Không đưa mật khẩu, token quản trị hoặc Google credentials vào GitHub.
+## Lưu ý vận hành
+- Supabase Free không thay thế sao lưu độc lập. Cần xuất dữ liệu định kỳ.
+- Cửa hàng cần cập nhật giá, tồn kho, hình ảnh, hotline, email, địa chỉ và chính sách trước khi nhận đơn thật.
+- Thanh toán hiện là COD. Chưa tích hợp cổng thanh toán trực tuyến.
+- Không có chức năng tự động vận chuyển hoặc đồng bộ hãng vận chuyển.
