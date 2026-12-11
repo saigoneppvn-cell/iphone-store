@@ -70,17 +70,22 @@ case"theme":title="Thiết kế tổng thể";html=field("Màu chủ đạo (HEX
 }
 $("editorTitle").textContent=title;$("fields").innerHTML=html;
 document.querySelectorAll("[data-key]").forEach(el=>el.addEventListener("input",()=>{data[el.dataset.key]=el.value;updatePreview()}));
-const file=$("assetFile");if(file)file.addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);$("assetPreview").src=url;data.banner=url;updatePreview()});
+const file=$("assetFile");if(file)file.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(!window.IStoreAPI?.configured()||!IStoreAPI.sessionToken()){toast("Đăng nhập và cấu hình API trước khi upload ảnh.");return}if(f.size>8*1024*1024){toast("Ảnh tối đa 8 MB.");return}const reader=new FileReader();reader.onload=async()=>{try{const result=await IStoreAPI.uploadMedia({name:f.name,data:reader.result});data.banner=result.url;$("assetPreview").src=result.url;updatePreview();toast("Ảnh đã lưu lên Google Drive.")}catch(err){toast("Upload lỗi: "+err.message)}};reader.readAsDataURL(f)});
 }
 function updatePreview(){$("pvLogo").textContent=data.logo;$("pvMenu").textContent=data.menu.replaceAll("|","　");$("pvTitle").textContent=data.title;$("pvDesc").textContent=data.desc;$("pvCta").textContent=data.cta;$("pvBanner").src=data.banner;$("pvProductsTitle").textContent=data.productsTitle;$("pvFooter").textContent=data.footer;document.querySelector(".hero").style.background=data.background||defaults.background;document.querySelector(".hero button").style.background=data.primary||defaults.primary;$("draftStatus").textContent="Có thay đổi chưa lưu"}
 function selectSection(s){current=s;document.querySelectorAll("[data-section]").forEach(b=>b.classList.toggle("active",b.dataset.section===s));renderFields()}
 document.querySelectorAll("[data-section]").forEach(b=>b.addEventListener("click",()=>selectSection(b.dataset.section)));
 function device(d){$("sitePreview").className="site "+d;$("desktopBtn").classList.toggle("active",d==="desktop");$("phoneBtn").classList.toggle("active",d==="phone")}
-function saveDraft(){localStorage.setItem("istore-cms-draft",JSON.stringify(data));$("draftStatus").textContent="Đã lưu nháp trên thiết bị";toast("Đã lưu bản nháp trên thiết bị này.")}
+async function saveDraft(){localStorage.setItem("istore-cms-draft",JSON.stringify(data));if(!window.IStoreAPI?.configured()||!IStoreAPI.sessionToken()){ $("draftStatus").textContent="Bản nháp chỉ lưu cục bộ";toast("Chưa có API/phiên quản trị. Bản nháp chỉ nằm trên thiết bị.");return}try{await IStoreAPI.saveSiteDraft(data);$("draftStatus").textContent="Đã lưu nháp trên Google Sheets";toast("Đã lưu nháp lên hệ thống.")}catch(err){toast("Không lưu được bản nháp: "+err.message)}}
 function preview(){window.open("index.html?preview=local","_blank")}
-function publishInfo(){if(!confirm("Áp dụng nội dung này lên trang chủ trong trình duyệt hiện tại? Việc này CHƯA xuất bản lên website công khai hoặc đồng bộ sang thiết bị khác."))return;localStorage.setItem("istore_site_published_v1",JSON.stringify(data));$("draftStatus").textContent="Đã áp dụng trên trình duyệt này · chưa publish online";toast("Đã áp dụng nội dung cho trang chủ trên thiết bị này. Chưa xuất bản online.");}
+async function publishInfo(){if(!window.IStoreAPI?.configured()||!IStoreAPI.sessionToken()){toast("Chưa kết nối API/đăng nhập. Không thể xuất bản.");return}if(!confirm("Xuất bản nội dung này lên website? Trang chủ sẽ đọc nội dung đã xuất bản từ Google Sheets."))return;try{await IStoreAPI.publishSite(data);localStorage.setItem("istore_site_published_v1",JSON.stringify(data));$("draftStatus").textContent="Đã xuất bản qua API";toast("Đã xuất bản nội dung lên hệ thống.")}catch(err){toast("Xuất bản lỗi: "+err.message)}}
 function resetDraft(){if(!confirm("Khôi phục nội dung mẫu? Bản nháp cục bộ hiện tại sẽ bị xóa."))return;data={...defaults};localStorage.removeItem("istore-cms-draft");renderFields();updatePreview();$("draftStatus").textContent="Bản mẫu"}
 function useAsset(){const f=$("assetFile");if(f&&f.files[0]){data.banner=$("assetPreview").src;updatePreview();toast("Đã áp dụng ảnh vào bản xem trước.")}else toast("Chọn ảnh trước.");}
-renderFields();updatePreview();
+async function initStudio(){
+ if(!window.IStoreAPI?.configured()){ $("draftStatus").textContent="Chưa cấu hình Google Apps Script API";renderFields();updatePreview();return}
+ try{let token=IStoreAPI.sessionToken();if(!token){const password=prompt("Nhập mật khẩu quản trị iSTORE:");if(!password){renderFields();updatePreview();return}await IStoreAPI.login(password)}const remote=await IStoreAPI.adminBootstrap();if(remote.siteDraft&&Object.keys(remote.siteDraft).length)data={...defaults,...remote.siteDraft};localStorage.setItem("istore-cms-draft",JSON.stringify(data));$("draftStatus").textContent="Đã tải dữ liệu từ Google Sheets"}catch(err){$("draftStatus").textContent="Không tải được dữ liệu: "+err.message}
+ renderFields();updatePreview();
+}
+initStudio();
 </script>
 </body></html>
