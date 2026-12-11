@@ -17,7 +17,7 @@ jobs:
         run: |
           python - <<'PY'
           import re, pathlib
-          for name in ['index.html', 'product.html', 'admin.html', 'content-studio.html']:
+          for name in ['index.html', 'product.html', 'page.html', 'admin.html', 'content-studio.html']:
               source = pathlib.Path(name).read_text()
               blocks = re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>', source, re.I)
               if not blocks:
