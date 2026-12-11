@@ -49,7 +49,8 @@ try{
   products=managed.map((p,i)=>{const cat=String(p.category||'iPhone').toLowerCase();let cats=[];if(cat.includes('17'))cats.push('iphone17');if(cat.includes('16'))cats.push('iphone16');if(cat.includes('pro'))cats.push('pro');if(cat.includes('tiêu chuẩn')||cat.includes('standard'))cats.push('standard');if(cat.includes('phụ kiện')||cat.includes('access'))cats.push('accessories');if(!cats.length)cats=['all'];return{...p,id:i,sku:p.sku||('ITEM-'+i),name:p.name,price:Number(p.price)||0,old:Number(p.old)||0,type:cats[0],cats,color:p.detail||'Chính hãng',storage:p.storage||'',stock:Number(p.stock)||0,desc:p.description||p.detail||p.name,img:p.image||'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'}});
  }
 }catch(e){}
-function applyStoreSettings(s){if(!s)return;const set=(id,label,key)=>{const e=document.getElementById(id);if(e&&s[key])e.textContent=label+s[key]};set('storePhone','Hotline: ','store_phone');set('storeEmail','Email: ','store_email');set('storeAddress','Địa chỉ: ','store_address');const shop=s.store_name;if(shop){const logo=document.querySelector('.footin .logo');if(logo&&!logo.querySelector('img'))logo.textContent=shop}}\nfunction applySiteSettings(){
+function applyStoreSettings(s){if(!s)return;const set=(id,label,key)=>{const e=document.getElementById(id);if(e&&s[key])e.textContent=label+s[key]};set('storePhone','Hotline: ','store_phone');set('storeEmail','Email: ','store_email');set('storeAddress','Địa chỉ: ','store_address');const shop=s.store_name;if(shop){const logo=document.querySelector('.footin .logo');if(logo&&!logo.querySelector('img'))logo.textContent=shop}}
+function applySiteSettings(){
  let site=null;const preview=new URLSearchParams(location.search).get('preview')==='local';
  try{site=JSON.parse(localStorage.getItem(preview?'istore-cms-draft':'istore_site_published_v1')||'null')}catch(e){}
  if(!site)return;
