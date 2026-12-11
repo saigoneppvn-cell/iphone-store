@@ -43,7 +43,7 @@ function openForm(kind,index=-1){
  if(kind==='products'){const catInput=form.elements.category;if(catInput&&data.categories?.length){const dl=document.createElement('datalist');dl.id='categoryOptions';dl.innerHTML=data.categories.map(x=>'<option value="'+esc(x.name)+'">').join('');fields.appendChild(dl);catInput.setAttribute('list',dl.id)}
   const uploadLabel=document.createElement('label');uploadLabel.textContent='Upload ảnh sản phẩm (tối đa 8 MB/ảnh)';
   const uploadInput=document.createElement('input');uploadInput.type='file';uploadInput.accept='image/*';uploadInput.multiple=true;
-  const uploadStatus=document.createElement('div');uploadStatus.className='stateNote';uploadStatus.textContent='Ảnh sẽ được lưu vào Google Drive khi API đã kết nối.';
+  const uploadStatus=document.createElement('div');uploadStatus.className='stateNote';uploadStatus.textContent='Ảnh sẽ được lưu vào Supabase Storage.';
   uploadInput.addEventListener('change',async ev=>{
    if(!IStoreAPI.configured()||!IStoreAPI.sessionToken()){uploadStatus.textContent='Chưa kết nối API/đăng nhập.';return}
    for(const file of Array.from(ev.target.files||[])){
