@@ -85,8 +85,9 @@ async function publishInfo(){if(!window.IStoreAPI?.configured()||!IStoreAPI.sess
 function resetDraft(){if(!confirm("Khôi phục nội dung mẫu? Bản nháp cục bộ hiện tại sẽ bị xóa."))return;data={...defaults};localStorage.removeItem("istore-cms-draft");renderFields();updatePreview();$("draftStatus").textContent="Bản mẫu"}
 function useAsset(){const f=$("assetFile");if(f&&f.files[0]){const target=$("assetTarget")?.value||"banner";data[target==="logo"?"logoUrl":"banner"]=$("assetPreview").src;updatePreview();toast("Đã áp dụng ảnh vào bản xem trước.")}else toast("Chọn ảnh trước.");}
 async function initStudio(){
- if(!window.IStoreAPI?.configured()){ $("draftStatus").textContent="Chưa cấu hình Google Apps Script API";renderFields();updatePreview();return}
+ if(!window.IStoreAPI?.configured()){ $("draftStatus").textContent="Chưa cấu hình Supabase API";renderFields();updatePreview();return}
  try{let token=IStoreAPI.sessionToken();if(!token){const email=prompt("Email quản trị Supabase:");if(!email){renderFields();updatePreview();return}const password=prompt("Mật khẩu Supabase:");if(!password){renderFields();updatePreview();return}await IStoreAPI.login(email,password)}const remote=await IStoreAPI.adminBootstrap();if(remote.siteDraft&&Object.keys(remote.siteDraft).length)data={...defaults,...remote.siteDraft};localStorage.setItem("istore-cms-draft",JSON.stringify(data));$("draftStatus").textContent="Đã tải dữ liệu từ Supabase"}catch(err){$("draftStatus").textContent="Không tải được dữ liệu: "+err.message}
+ if(!Array.isArray(data.pages))data.pages=String(data.pagesText||"").split(/\n/).map(x=>x.trim()).filter(Boolean).map(line=>{const a=line.split("|");return{slug:(a.shift()||"").trim(),title:(a.shift()||"").trim(),body:a.join("|").trim()}}).filter(x=>x.slug&&x.title);
  renderFields();updatePreview();
 }
 initStudio();
