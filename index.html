@@ -46,6 +46,19 @@ try{
   products=managed.map((p,i)=>{const cat=String(p.category||'iPhone').toLowerCase();let cats=[];if(cat.includes('17'))cats.push('iphone17');if(cat.includes('16'))cats.push('iphone16');if(cat.includes('pro'))cats.push('pro');if(cat.includes('tiêu chuẩn')||cat.includes('standard'))cats.push('standard');if(cat.includes('phụ kiện')||cat.includes('access'))cats.push('accessories');if(!cats.length)cats=['all'];return{...p,id:i,sku:p.sku||('ITEM-'+i),name:p.name,price:Number(p.price)||0,old:Number(p.old)||0,type:cats[0],cats,color:p.detail||'Chính hãng',storage:p.storage||'',stock:Number(p.stock)||0,desc:p.description||p.detail||p.name,img:p.image||'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'}});
  }
 }catch(e){}
+function applySiteSettings(){
+ let site=null;const preview=new URLSearchParams(location.search).get('preview')==='local';
+ try{site=JSON.parse(localStorage.getItem(preview?'istore-cms-draft':'istore_site_published_v1')||'null')}catch(e){}
+ if(!site)return;
+ const logo=document.querySelector('.logo');if(logo&&site.logo)logo.textContent=site.logo;
+ const title=document.querySelector('.hero h1');if(title&&site.title)title.textContent=site.title;
+ const desc=document.querySelector('.hero-copy p');if(desc&&site.desc)desc.textContent=site.desc;
+ const cta=document.querySelector('.hero-copy .cta');if(cta&&site.cta)cta.textContent=site.cta;
+ const productsTitle=document.querySelector('#products h2');if(productsTitle&&site.productsTitle)productsTitle.textContent=site.productsTitle;
+ const footer=document.querySelector('.footin>div:first-child p');if(footer&&site.footer)footer.textContent=site.footer;
+ const hero=document.querySelector('.hero-main');if(hero&&site.banner)hero.style.backgroundImage='linear-gradient(100deg,#111827dd,#30374799),url("'+String(site.banner).replace(/["\\]/g,'')+'")';
+ const nav=document.querySelector('.navin');if(nav&&site.menu){nav.innerHTML=site.menu.split('|').map((label,i)=>'<a href="'+(i===0?'#':'#products')+'">'+String(label).trim().replace(/[&<>"]/g,'')+'</a>').join('')}
+}
 let cart={};try{cart=JSON.parse(localStorage.getItem('istore_cart_v1'))||{}}catch(e){}
 let activeFilter='all',searchTerm='';
 const money=n=>Number(n).toLocaleString('vi-VN')+'₫';
@@ -79,6 +92,6 @@ function notifyCheckout(){notify('Đơn hàng demo được lưu trên thiết b
 document.querySelectorAll('#categoryChips [data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('#categoryChips .chip').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));
 document.getElementById('sortProducts').addEventListener('change',renderProducts);
 document.getElementById('search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
-renderProducts();updateCart();
+applySiteSettings();renderProducts();updateCart();
 </script>
 </body></html>
