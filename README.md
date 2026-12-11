@@ -7,19 +7,24 @@ Dự án website cửa hàng iPhone, đang trong giai đoạn hoàn thiện giao
 - Bản thương mại đang phát triển: `feature/full-commerce-foundation`.
 
 ## Giao diện quản trị
-Mở `admin.html` trên nhánh `feature/full-commerce-foundation` để xem dashboard và các màn hình quản trị.
+- `admin.html`: dashboard quản trị cửa hàng.
+- `content-studio.html`: CMS / Website Builder responsive, chỉnh sửa nội dung trang chủ, header, menu, banner, khu vực sản phẩm, footer, trang/bài viết, thư viện media và màu giao diện.
+- Hướng dẫn CMS: `docs/CONTENT_STUDIO.md`.
 
-**Lưu ý:** Dữ liệu hiện là dữ liệu mẫu lưu trên trình duyệt (localStorage). Chưa phải dữ liệu Google Sheets; chưa có đăng nhập bảo mật hoặc backend production.
+Mở [Content Studio](content-studio.html) trên nhánh `feature/full-commerce-foundation`.
+
+**Lưu ý:** Content Studio hiện là giao diện biên tập và xem trước. Bản nháp lưu trong localStorage của trình duyệt; chưa đồng bộ giữa thiết bị. Upload ảnh mới hiện chỉ xem trước trong phiên, chưa lưu file lên máy chủ. Xuất bản thật chưa bật vì backend/CMS API và đăng nhập quản trị chưa hoàn tất.
 
 ## Kiến trúc dữ liệu mục tiêu
-Website và trang quản trị → backend xác thực/phân quyền → Google Sheets của chủ cửa hàng. Không đưa thông tin xác thực Google hoặc khóa bí mật vào mã JavaScript chạy trên trình duyệt.
+Website và trang quản trị → backend xác thực/phân quyền → Google Sheets của chủ cửa hàng. Hình ảnh lưu ở dịch vụ lưu trữ file riêng; Google Sheets lưu URL và metadata. Không đưa thông tin xác thực Google hoặc khóa bí mật vào mã JavaScript chạy trên trình duyệt.
 
 ## Việc còn cần cấu hình trước bàn giao
 1. Chốt tài khoản Google sở hữu bảng tính.
 2. Tạo Google Sheet và cấu hình quyền truy cập.
 3. Triển khai backend an toàn, xác thực quản trị viên.
-4. Kết nối CRUD sản phẩm, đơn hàng, khách hàng với Sheets.
-5. Kiểm thử luồng đặt hàng, phân quyền, lỗi mạng và sao lưu.
-6. Triển khai website trên hosting có hỗ trợ backend (GitHub Pages chỉ phục vụ nội dung tĩnh).
+4. Kết nối CMS, CRUD sản phẩm, đơn hàng, khách hàng với backend/Sheets.
+5. Bổ sung upload ảnh bền vững, draft/preview/publish và lịch sử phiên bản.
+6. Kiểm thử responsive, phân quyền, lỗi mạng và sao lưu.
+7. Triển khai website trên hosting có hỗ trợ backend (GitHub Pages chỉ phục vụ nội dung tĩnh).
 
-Xem `docs/GOOGLE_SHEETS_HANDOFF.md` để biết các bước cần hoàn tất.
+Xem `docs/GOOGLE_SHEETS_HANDOFF.md` và `docs/CONTENT_STUDIO.md` để biết chi tiết.
