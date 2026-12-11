@@ -128,9 +128,10 @@ function routePost_(p) {
   if (action === 'saveProduct') {
     const item = normalizeProduct_(p.product || {});
     if (!item.sku || !item.name) throw new Error('Tên và SKU là bắt buộc.');
-    const row = findRow_('Products', 'sku', item.sku);
+    const existing = readRows_('Products').find(x => String(x.sku) === String(item.sku));
+    const row = existing ? findRow_('Products', 'sku', item.sku) : 0;
     item.updatedAt = new Date().toISOString();
-    if (row) writeObject_('Products', row, item); else { item.id = Utilities.getUuid(); appendObject_('Products', item); }
+    if (row) { item.id = existing.id; writeObject_('Products', row, item); } else { item.id = Utilities.getUuid(); appendObject_('Products', item); }
     return { ok: true, product: item, products: readRows_('Products') };
   }
   if (action === 'deleteProduct') {
@@ -255,7 +256,7 @@ function updateCell_(name, row, key, value) {
 }
 function jsonp_(data, callback) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
-  if (callback && /^[A-Za-z_$][\w$\.]*$/.test(callback)) return ContentService.createTextOutput(callback + '(' + json + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  if (callback && /^[A-Za-z_$][\w$]*$/.test(callback)) return ContentService.createTextOutput(callback + '(' + json + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 function postMessage_(data, requestId) {
