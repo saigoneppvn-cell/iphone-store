@@ -35,7 +35,7 @@
  function sessionToken(){return sessionStorage.getItem(tokenKey)||''}
  async function login(password){const r=await post('login',{password});sessionStorage.setItem(tokenKey,r.token);return r}
  function logout(){sessionStorage.removeItem(tokenKey)}
- async function adminBootstrap(){return get('adminBootstrap',{token:sessionToken()})}
+ async function adminBootstrap(){return post('adminBootstrap',{},true)}
  window.IStoreAPI={
   configured:ready, get, post, login, logout, sessionToken, adminBootstrap,
   products:()=>get('products').then(r=>r.products||[]),
