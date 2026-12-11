@@ -59,10 +59,7 @@ function doGet(e) {
     else if (action === 'product') result = { ok: true, product: readRows_('Products').find(x => String(x.sku) === String(p.sku)) || null };
     else if (action === 'reviews') result = { ok: true, reviews: readRows_('Reviews').filter(x => String(x.sku) === String(p.sku) && x.status === 'approved') };
     else if (action === 'site') result = { ok: true, site: readSite_('published') };
-    else if (action === 'adminBootstrap') {
-      requireAdmin_(p.token);
-      result = { ok: true, products: readRows_('Products'), orders: readRows_('Orders'), reviews: readRows_('Reviews'), siteDraft: readSite_('draft'), sitePublished: readSite_('published') };
-    } else throw new Error('Unknown action');
+    else throw new Error('Unknown action');
   } catch (err) { result = { ok: false, error: String(err.message || err) }; }
   return jsonp_(result, p.callback);
 }
@@ -127,6 +124,7 @@ function routePost_(p) {
     } finally { lock.releaseLock(); }
   }
   requireAdmin_(p.token);
+  if (action === 'adminBootstrap') return { ok: true, products: readRows_('Products'), orders: readRows_('Orders'), reviews: readRows_('Reviews'), siteDraft: readSite_('draft'), sitePublished: readSite_('published') };
   if (action === 'saveProduct') {
     const item = normalizeProduct_(p.product || {});
     if (!item.sku || !item.name) throw new Error('Tên và SKU là bắt buộc.');
