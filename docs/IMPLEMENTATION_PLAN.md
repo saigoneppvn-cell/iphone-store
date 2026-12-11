@@ -1,42 +1,41 @@
-# iSTORE — kế hoạch hoàn thiện để bàn giao
+# iSTORE — implementation and acceptance plan
 
-## Mục tiêu
-Chuyển bản demo tĩnh hiện tại thành cửa hàng iPhone có thể vận hành, có khu vực khách hàng và trang quản trị riêng.
+## Architecture
+- Static HTML/CSS/JavaScript storefront and admin/CMS pages hosted through GitHub Pages.
+- Supabase PostgreSQL, Auth, Storage and Row Level Security as the shared backend.
+- Publishable key only in the browser; no service-role/secret key in GitHub.
+- COD checkout with server-side price/stock/coupon validation in PostgreSQL.
+- Online card/wallet payment is not enabled.
 
-## Kiến trúc đề xuất
-- Frontend: Next.js + TypeScript, triển khai trên Vercel.
-- Backend/data/auth: Supabase (PostgreSQL, Auth, Storage, Row Level Security).
-- Source of truth: repository GitHub này.
-- Thanh toán: COD trước; tích hợp cổng thanh toán sau khi khách hàng cung cấp tài khoản merchant hợp lệ.
-- Không lưu thông tin thẻ; không đưa Supabase service-role key vào trình duyệt.
+## Implemented in feature branch
+- [x] Storefront product catalog, search, category filtering, sorting, cart and checkout form.
+- [x] Product details with gallery, video, specifications, highlights and customer reviews.
+- [x] Supabase API client and project configuration.
+- [x] Admin sign-in gate and shared Auth session.
+- [x] Product CRUD with draft/active/archive status, media upload, stock and specifications.
+- [x] Category CRUD and dynamic storefront category filters.
+- [x] Order listing, customer/address editing and order status updates.
+- [x] Review moderation.
+- [x] Coupon management and server-validated discount application at checkout.
+- [x] Customer aggregates from real orders.
+- [x] Store settings for name, hotline, email, address and policies.
+- [x] CMS draft/publish, header/menu, logo, hero/banner, promotional text, theme colors and public content pages.
+- [x] Database checkout transaction with row locks and rollback on invalid order.
+- [x] Security hardening for exposed functions and RLS identity checks.
+- [x] README and backend handoff documentation.
 
-## Phân hệ
-1. Storefront: trang chủ, danh mục, tìm kiếm/lọc/sắp xếp, trang chi tiết, ảnh, biến thể/dung lượng/màu, tồn kho, giỏ hàng, checkout, mã giảm giá, trang tra cứu đơn.
-2. Admin: đăng nhập, dashboard, CRUD sản phẩm/danh mục/ảnh/biến thể, tồn kho, đơn hàng và trạng thái, khách hàng, coupon, banner/nội dung, cấu hình cửa hàng, nhân viên/phân quyền, audit log.
-3. Vận hành: validate dữ liệu phía server, chống đặt hàng giá giả từ client, quản lý secrets bằng environment variables, sao lưu và tài liệu khôi phục.
-4. Bàn giao: README, sơ đồ dữ liệu, hướng dẫn deploy, tạo admin đầu tiên, cấu hình domain/email/thanh toán, checklist nghiệm thu.
+## Acceptance tests still required before production
+- [ ] Sign in from the final published origin using the owner's Auth account.
+- [ ] Test admin CRUD in a real browser session on Android and desktop.
+- [ ] Test image upload, logo/banner display and page publishing from the CMS.
+- [ ] Test a complete checkout through the public website, then verify order rows, order items, stock and coupon usage.
+- [ ] Test invalid SKU, invalid quantity, insufficient stock, invalid/expired/overused coupon.
+- [ ] Test review submission and moderation.
+- [ ] Test RLS from anon and authenticated browser sessions, not only privileged SQL.
+- [ ] Confirm Supabase Auth Site URL and allowed redirect URLs for GitHub Pages/custom domain.
+- [ ] Replace seeded sample products and generic sample images with the store's actual catalog.
+- [ ] Add backup/export routine and confirm operational policies/contact information.
+- [ ] Run final GitHub Actions checks and publish the verified commit to GitHub Pages.
 
-## Quy tắc bảo mật bắt buộc
-- Không có mật khẩu admin mặc định được hard-code.
-- Tạo tài khoản qua Supabase Auth; nâng role admin bằng thao tác chủ sở hữu trong SQL Editor.
-- Bật RLS cho mọi bảng; khách chỉ đọc/sửa dữ liệu thuộc quyền của họ.
-- Tạo đơn và tính giá ở server; trình duyệt không được tự quyết định tổng tiền hoặc trạng thái thanh toán.
-- Service-role key chỉ dùng ở server, tuyệt đối không commit lên GitHub.
-- Các thao tác quản trị quan trọng ghi audit log.
-
-## Trạng thái
-- [x] Kiểm tra repo và giữ nguyên bản demo hiện tại trên main.
-- [x] Tạo nhánh triển khai riêng: feature/full-commerce-foundation.
-- [x] Tạo schema nền tảng có RLS, roles, products, variants, inventory, orders, coupons, settings, audit logs.
-- [ ] Xây storefront ứng dụng.
-- [ ] Xây admin dashboard và auth.
-- [ ] Xây server checkout, tra cứu đơn, quy trình COD.
-- [ ] Kết nối Supabase project và Storage.
-- [ ] Kiểm thử bảo mật, responsive, luồng đặt hàng.
-- [ ] Triển khai staging/production và bàn giao.
-
-## Các cấu hình cần chủ cửa hàng cung cấp ở giai đoạn kết nối
-- Supabase project URL và anon/publishable key (có thể đặt trực tiếp trong Vercel env; không gửi service-role key qua chat).
-- Tên miền và tài khoản Vercel thuộc quyền khách hàng.
-- Hotline, email, địa chỉ, chính sách giao hàng/đổi trả/bảo hành.
-- Thông tin merchant của VNPay/MoMo nếu muốn thanh toán trực tuyến.
+## Current release rule
+The production `main` branch is protected from development changes until the acceptance checklist is complete. Do not merge the feature branch or call the store production-ready until all required browser and live-backend checks pass.
