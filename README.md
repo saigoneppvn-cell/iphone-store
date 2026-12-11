@@ -1,35 +1,37 @@
 # iSTORE — Website bán iPhone
 
-Dự án website cửa hàng iPhone, đang trong giai đoạn hoàn thiện giao diện và nền tảng quản trị.
+Dự án website bán iPhone, đang triển khai nền tảng dữ liệu dùng chung.
 
-## Nhánh triển khai
-- Bản demo tĩnh: nhánh `main`, GitHub Pages.
-- Bản thương mại đang phát triển: `feature/full-commerce-foundation`.
+## Nhánh
+- Bản demo tĩnh: main (GitHub Pages).
+- Bản tích hợp backend: feature/full-commerce-foundation.
 
-## Giao diện cửa hàng và quản trị
-- `index.html`: trang chủ, tìm kiếm, lọc/sắp xếp sản phẩm và giỏ hàng.
-- `product.html`: trang chi tiết gồm thư viện ảnh, video, mô tả, điểm nổi bật, thông số kỹ thuật và đánh giá có kiểm duyệt.
-- `admin.html`: quản lý sản phẩm; biên tập mô tả, thông số, gallery, video và duyệt đánh giá.
+## Giao diện
+- index.html: storefront, tìm kiếm, lọc/sắp xếp, giỏ hàng và checkout.
+- product.html: chi tiết sản phẩm, thư viện ảnh, video, thông số kỹ thuật, đánh giá.
+- admin.html: quản lý sản phẩm, đơn hàng và duyệt đánh giá.
+- content-studio.html: CMS, lưu nháp, xem trước, xuất bản nội dung và upload media.
 
-## Giao diện quản trị
-- `admin.html`: dashboard quản trị cửa hàng.
-- `content-studio.html`: CMS / Website Builder responsive, chỉnh sửa nội dung trang chủ, header, menu, banner, khu vực sản phẩm, footer, trang/bài viết, thư viện media và màu giao diện.
-- Hướng dẫn CMS: `docs/CONTENT_STUDIO.md`.
+## Backend và dữ liệu
+- backend/apps-script/Code.gs: Google Apps Script Web App API.
+- Google Sheets: Products, Orders, Reviews, Site, Media.
+- Google Drive: thư mục lưu ảnh upload.
+- assets/js/api-client.js: client API dùng chung.
+- assets/js/api-config.js: URL Web App; hiện để trống cho đến khi chủ tài khoản Google triển khai backend.
 
-Mở [Content Studio](content-studio.html) trên nhánh `feature/full-commerce-foundation`.
+Hướng dẫn triển khai backend bằng tài khoản Google hiện tại: [backend/README.md](backend/README.md).
 
-**Lưu ý:** Content Studio hiện là giao diện biên tập và xem trước. Bản nháp và trạng thái áp dụng nội dung hiện lưu trong localStorage của trình duyệt. Xem trước có thể đọc bản nháp; áp dụng chỉ thay đổi trang chủ trên cùng trình duyệt/origin, không phải xuất bản online. Upload ảnh mới hiện chỉ xem trước trong phiên, chưa lưu file lên máy chủ.
+## Trạng thái thực tế
 
-## Kiến trúc dữ liệu mục tiêu
-Website và trang quản trị → backend xác thực/phân quyền → Google Sheets của chủ cửa hàng. Hình ảnh lưu ở dịch vụ lưu trữ file riêng; Google Sheets lưu URL và metadata. Không đưa thông tin xác thực Google hoặc khóa bí mật vào mã JavaScript chạy trên trình duyệt.
+Mã backend và kết nối giao diện đã được thêm trên nhánh feature. Chưa thể gọi là live vì Apps Script Web App chưa được tạo/deploy, Google Sheet/Drive chưa được cấp quyền, và URL /exec chưa được nhập vào api-config.js. Khi API chưa cấu hình, admin sẽ khóa thao tác lưu; checkout và gửi đánh giá không giả vờ ghi nhận đơn/đánh giá.
 
-## Việc còn cần cấu hình trước bàn giao
-1. Chốt tài khoản Google sở hữu bảng tính.
-2. Tạo Google Sheet và cấu hình quyền truy cập.
-3. Triển khai backend an toàn, xác thực quản trị viên.
-4. Kết nối CMS, CRUD sản phẩm, đơn hàng, khách hàng với backend/Sheets.
-5. Bổ sung upload ảnh bền vững, draft/preview/publish và lịch sử phiên bản.
-6. Kiểm thử responsive, phân quyền, lỗi mạng và sao lưu.
-7. Triển khai website trên hosting có hỗ trợ backend (GitHub Pages chỉ phục vụ nội dung tĩnh).
+Giỏ hàng vẫn lưu cục bộ trong trình duyệt. Dữ liệu sản phẩm, đơn hàng, đánh giá và nội dung xuất bản sẽ dùng Google Sheets khi backend được triển khai và URL API được cấu hình.
 
-Xem `docs/GOOGLE_SHEETS_HANDOFF.md`, `docs/CONTENT_STUDIO.md` và `docs/TEST_REPORT.md` để biết chi tiết chức năng, giới hạn và các bước còn lại.
+## Quy trình đưa lên production
+1. Làm theo backend/README.md để tạo Sheets/Drive và deploy Apps Script Web App.
+2. Cập nhật assets/js/api-config.js bằng URL /exec.
+3. Kiểm tra health, đăng nhập Admin, tạo/sửa sản phẩm, xem trang chi tiết, duyệt review, tạo đơn và publish CMS.
+4. Kiểm thử trên Android và PC, kiểm tra quota, quyền Drive và khôi phục dữ liệu.
+5. Sau khi đạt kiểm thử mới merge feature branch vào main và deploy GitHub Pages.
+
+Không đưa mật khẩu, token quản trị hoặc Google credentials vào GitHub.
