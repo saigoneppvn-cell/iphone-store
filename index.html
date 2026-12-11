@@ -33,7 +33,7 @@
 <div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()"><aside class="drawer"><div class="drawer-head"><h3>Chi tiết sản phẩm</h3><button class="close" onclick="closeDetail()">Đóng ✕</button></div><div id="detailContent"></div></aside></div>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h3>Giỏ hàng của bạn</h3><button class="close" onclick="closeCart()">Đóng ✕</button></div><div id="cartitems"></div><div id="cartbottom"></div></aside></div><div class="toast" id="toast"></div>
 <script>
-const products=[
+let products=[
 {id:0,name:'iPhone 17 Pro Max 256GB',price:34990000,old:37990000,type:'pro',cats:['iphone17','pro'],color:'Titan tự nhiên',storage:'256GB',stock:12,desc:'Mẫu iPhone cao cấp với màn hình lớn, hiệu năng mạnh và hệ thống camera chuyên nghiệp.',img:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'},
 {id:1,name:'iPhone 17 256GB',price:24990000,old:27990000,type:'standard',cats:['iphone17','standard'],color:'Hồng phấn',storage:'256GB',stock:20,desc:'iPhone thế hệ mới dành cho nhu cầu sử dụng hằng ngày, chụp ảnh và giải trí.',img:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'},
 {id:2,name:'iPhone 16 Pro 256GB',price:27490000,old:30490000,type:'pro',cats:['iphone16','pro'],color:'Titan sa mạc',storage:'256GB',stock:7,desc:'Phiên bản Pro với camera linh hoạt và hiệu năng mạnh mẽ.',img:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=85'},
