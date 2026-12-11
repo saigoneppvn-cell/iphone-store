@@ -3,39 +3,42 @@
 Cập nhật: 12/12/2026
 Nhánh: `feature/full-commerce-foundation`
 
-## Đã triển khai trong nhánh này
+## Các phần giao diện đã triển khai
 
-- Storefront có bộ lọc danh mục, tìm kiếm và sắp xếp sản phẩm.
-- Thẻ sản phẩm có thể bấm toàn bộ để mở `product.html?id=...`; nút Chi tiết cũng mở trang chi tiết riêng.
-- Trang chi tiết hiển thị ảnh, tên, giá, SKU, danh mục, mô tả, tồn kho và nút thêm vào giỏ.
-- Trang chi tiết đọc cùng danh sách sản phẩm thử nghiệm từ `localStorage.istore_products_v1` khi mở trên cùng trình duyệt/origin với Admin; nếu không có thì dùng dữ liệu mẫu.
-- Admin có liên kết mở storefront và Content Studio; Content Studio có liên kết quay lại storefront và dashboard.
-- Giỏ hàng vẫn dùng `localStorage.istore_cart_v1`.
+- Trang chủ: tìm kiếm, lọc danh mục, sắp xếp, giỏ hàng và điều hướng sang trang chi tiết theo SKU.
+- Trang chi tiết: thư viện ảnh có ảnh đại diện và ảnh phụ; video YouTube/MP4/WebM; mô tả; điểm nổi bật; bảng thông số kỹ thuật; giá, SKU, tồn kho; đánh giá sao và nhận xét.
+- Admin: biểu mẫu sản phẩm có thể sửa mô tả dài, điểm nổi bật, thông số kỹ thuật, gallery, URL video, giá niêm yết, giá bán, tồn kho và chính sách bảo hành.
+- Admin có liên kết xem trang chi tiết sản phẩm.
+- Đánh giá mới ở trạng thái chờ duyệt; Admin có thể duyệt hoặc xóa trước khi đánh giá xuất hiện công khai.
+- Giỏ hàng từ trang chi tiết dùng cùng chỉ số sản phẩm với storefront.
 
-## Kiểm tra tự động đã chạy
+## Kiểm tra tự động
 
-GitHub Actions run `48881371106` — job `syntax`: **success**. Workflow trích xuất JavaScript inline từ `index.html`, `admin.html`, `content-studio.html` và chạy `node --check`.
+Workflow `.github/workflows/validate.yml` kiểm tra cú pháp JavaScript inline của `index.html`, `product.html`, `admin.html`, `content-studio.html` bằng `node --check`.
 
-Đây chỉ là kiểm tra cú pháp JavaScript. Chưa phải kiểm thử trình duyệt end-to-end, kiểm tra điều hướng trên thiết bị thật hoặc kiểm tra API.
+Các lần kiểm tra trước đã xác nhận cú pháp của storefront/Admin/CMS. Bản cập nhật có thêm trang chi tiết và luồng đánh giá; cần đợi run mới của GitHub Actions để xác nhận trạng thái cuối. Đây vẫn chỉ là kiểm tra cú pháp, không phải browser end-to-end.
 
-## Những phần chưa phải chức năng production
+## Giới hạn quan trọng — chưa production
 
-- Admin vẫn lưu sản phẩm/đơn hàng trong localStorage; chỉ chia sẻ trong cùng trình duyệt và cùng origin.
-- Content Studio vẫn lưu bản nháp riêng trong localStorage; thay đổi nội dung/ảnh/bố cục ở đây chưa xuất hiện trên storefront.
-- Chưa có backend/API, đăng nhập quản trị, phân quyền hoặc database dùng chung.
-- Chưa kết nối Google Sheets. Tài khoản Google hiện tại đã được chọn làm chủ sở hữu dữ liệu, nhưng quyền truy cập Google Drive/Sheets chưa được cấp cho phiên làm việc này.
-- Upload ảnh bền vững, lưu nháp server-side, preview theo dữ liệu nháp và publish thật chưa có.
-- Đơn checkout vẫn là demo cục bộ; chưa ghi vào hệ thống cửa hàng, chưa xác nhận đơn và chưa trừ tồn kho phía server.
-- Giá, hình ảnh và thông tin sản phẩm mẫu chưa được xác minh là hàng hóa thực tế.
-- GitHub Pages hiện chỉ deploy nhánh `main`; các sửa đổi trên nhánh feature chưa được đưa lên website live.
+- Admin vẫn dùng `localStorage`; dữ liệu chỉ tồn tại trong browser và origin hiện tại.
+- Trang chi tiết và trang chủ đọc dữ liệu sản phẩm từ cùng localStorage; không đồng bộ sang thiết bị khác.
+- Đánh giá và duyệt đánh giá cũng lưu localStorage, không phải cơ sở dữ liệu tập trung; chưa xác minh người mua.
+- Content Studio vẫn có bản nháp riêng, chưa kết nối nội dung đã xuất bản với trang chủ.
+- Chưa có backend/API, xác thực quản trị, phân quyền, chống sửa giá/tồn kho ở server.
+- Chưa có Google Sheets/Drive integration. Google Drive connector không khả dụng trong môi trường hiện tại; chưa có quyền truy cập tài khoản Google để tạo Sheet/Drive.
+- Upload ảnh hiện chưa lưu bền vững lên storage.
+- Đơn checkout chưa ghi vào hệ thống cửa hàng và chưa có kiểm tra tồn kho server-side.
+- Chưa có thanh toán, email/SMS xác nhận, sao lưu/khôi phục hoặc nhật ký kiểm toán hoạt động.
+- GitHub Pages chỉ deploy nhánh `main`; nhánh feature chưa xuất bản lên site chính.
 
-## Điều kiện bắt buộc trước khi gọi là hoạt động thật
+## Điều kiện để xuất bản thương mại
 
-1. Có backend runtime và cấu hình secrets ở server.
-2. Cấp quyền Google Sheets/Drive hoặc cấu hình thông tin xác thực an toàn cho backend.
-3. Kết nối Admin, Content Studio, storefront và checkout vào cùng API/dữ liệu dùng chung.
-4. Thực hiện đăng nhập/phân quyền thật, validate giá/tồn kho/đơn hàng ở server.
-5. Hoàn tất upload media, draft → preview → publish và lịch sử phiên bản.
-6. Kiểm thử end-to-end trên Android/PC, sau đó mới triển khai production.
+1. Triển khai backend runtime và cấu hình secrets.
+2. Tạo Google Sheet thuộc tài khoản chủ cửa hàng, cấp quyền cho backend.
+3. Kết nối tất cả giao diện với cùng API và dữ liệu.
+4. Hoàn thiện đăng nhập, phân quyền, upload media, draft/preview/publish.
+5. Hoàn thiện đơn hàng và xác thực tồn kho/giá ở server.
+6. Kiểm thử end-to-end trên Android và PC.
+7. Chỉ sau đó mới merge và deploy production.
 
-Không được coi bản hiện tại là website thương mại điện tử production.
+Bản hiện tại là bản giao diện chức năng thử nghiệm, không được quảng cáo là website thương mại điện tử production.
